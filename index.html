@@ -196,6 +196,12 @@ html.dark #estop:not(.sel){background:#1e252b!important;color:#ff5252!important;
 // Tłumaczenie PL -> EN (przełącznik PL / EN / PL+EN w nagłówku). Działa na tekstach strony, także dynamicznych.
 (function () {
   const R = [
+  ["Prawdziwy magazyn domowy — na żywo", "Real home battery — live"],
+  ["Prawdziwe odczyty z działającego domowego magazynu energii (LFP 48 V z BMS), odświeżane co 10 s. Mniejsza skala i inne sterowanie niż w symulowanej farmie, ale ten sam rodzaj danych, jaki BMS szafy wysyła do EMS.", "Real readings from a working home energy storage (48 V LFP with BMS), refreshed every 10 s. Smaller scale and different control than the simulated farm, but the same kind of data a rack BMS sends to the EMS."],
+  ["Źródło: BMS przez RS-485 → serwer → internet (tylko odczyt)", "Source: BMS over RS-485 → server → internet (read-only)"],
+  ["odczyt sprzed", "reading from"],
+  ["rozładowanie", "discharging"], ["czuwanie", "standby"], ["postój", "idle"], ["brak", "none"],
+  [" z ~", " of ~"], ["(ładuje)", "(charging)"], ["(oddaje)", "(discharging)"], ["offline", "offline"],
     // --- zdania (najdłuższe najpierw) ---
     ["Magazyn sam tworzy napięcie i zasila potrzeby własne", "The BESS forms the grid itself and supplies auxiliary load"],
     ["PRACA WYSPOWA (UPS) — sieć OSD niedostępna", "ISLAND MODE (UPS) — DSO grid unavailable"],
@@ -418,6 +424,21 @@ html.dark #estop:not(.sel){background:#1e252b!important;color:#ff5252!important;
 <div id="toast" style="display:none;position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:9;background:#1d2329;color:#fff;padding:10px 16px;border-radius:5px;font-size:14px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.5);max-width:700px"></div>
 <div class="wrap">
 
+<aside id="dom">
+  <h2>Prawdziwy magazyn domowy — na żywo <span id="dTs">--</span></h2>
+  <div class="c"><div class="r"><span>Akumulator 48 V (700 Ah)</span><span class="pill" id="dSt">--</span></div>
+    <div class="big" id="dSoc">--<small> %</small></div>
+    <div class="sbar"><i id="dSb"></i></div>
+    <div class="r"><span>Moc</span><b id="dP">--</b></div>
+    <div class="r"><span>Napięcie / prąd</span><b id="dVI">--</b></div>
+    <div class="r"><span>Ogniwa min / max</span><b id="dCell">--</b></div>
+    <div class="r"><span>Różnica ogniw</span><b id="dDv">--</b></div>
+    <div class="r"><span>Temperatura BMS</span><b id="dTb">--</b></div>
+    <div class="r"><span>Alarmy BMS</span><b id="dAl">--</b></div>
+  </div>
+  <div class="c"><div class="r"><span>Fotowoltaika dziś</span><b id="dPv">--</b></div></div>
+  <div class="c" style="font-size:12.5px;line-height:1.45;color:#c9d1d8"><p style="margin:0 0 8px">Prawdziwe odczyty z działającego domowego magazynu energii (LFP 48 V z BMS), odświeżane co 10 s. Mniejsza skala i inne sterowanie niż w symulowanej farmie, ale ten sam rodzaj danych, jaki BMS szafy wysyła do EMS.</p><p style="margin:0;color:#8f9aa4">Źródło: BMS przez RS-485 → serwer → internet (tylko odczyt)</p></div>
+</aside>
 <main>
   <div id="kpi">
     <div class="k" id="kG"><span>Do sieci (M1)</span><b>--</b></div>
@@ -1036,6 +1057,28 @@ for (const b of document.querySelectorAll("#faults button")) b.onclick = () => {
 for (const b of document.querySelectorAll("#comms button")) b.onclick = () => { const c = b.dataset.c; S.com[c] = !S.com[c]; ev("Szkolenie", (S.com[c] ? "Przywrócono łącze: " : "Zerwano łącze: ") + b.textContent); render(); };
 for (const b of document.querySelectorAll("#speeds button")) b.onclick = () => { S.speed = +b.dataset.s; render(); };
 
+
+// ---------- prawdziwy magazyn domowy (publiczny odczyt) ----------
+{
+  const URL_LIVE = "https://bms.tail48a12b.ts.net:8443/bess-live";
+  const fx = (v, d = 1) => v == null ? "—" : v.toLocaleString("pl-PL", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const live = () => fetch(URL_LIVE, { cache: "no-store" }).then(r => r.json()).then(d => {
+    const b = d.bat || {};
+    $("dTs").textContent = new Date(d.ts * 1000).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+    const st = $("dSt"); st.textContent = b.state || "—"; st.className = "pill" + (Math.abs(b.power || 0) > 20 ? " on" : "");
+    $("dSoc").firstChild.textContent = fx(b.soc, 0);
+    $("dSb").style.width = (b.soc || 0) + "%"; $("dSb").className = b.soc < 20 ? "low" : "";
+    $("dSoc").className = "big" + (b.soc < 20 ? " warn" : "");
+    $("dP").textContent = (b.power > 0 ? "+" : "") + fx(b.power, 0) + " W " + (b.power > 0 ? "(ładuje)" : b.power < 0 ? "(oddaje)" : "");
+    $("dVI").textContent = fx(b.voltage) + " V / " + fx(b.current) + " A";
+    $("dCell").textContent = fx(b.cell_min, 3) + " / " + fx(b.cell_max, 3) + " V";
+    $("dDv").textContent = fx(b.cell_diff_mv, 0) + " mV"; $("dDv").className = b.cell_diff_mv > 80 ? "warn" : "";
+    $("dTb").textContent = fx(b.temp_max, 0) + " °C";
+    const al = b.alarms || []; $("dAl").textContent = al.length ? al.join(", ") : "brak"; $("dAl").className = al.length ? "warn" : "ok";
+    if (d.pv) $("dPv").textContent = fx(d.pv.dzis) + " z ~" + fx(d.pv.prognoza) + " kWh";
+  }).catch(() => { $("dTs").textContent = "offline"; });
+  live(); setInterval(live, 10000);
+}
 // ---------- pętla ----------
 buildSld(); buildCom();
 S.pvHold = [0, 0];
@@ -1082,9 +1125,9 @@ setInterval(() => {
    <div class="dev">
     <div><b>Płytka ESP32: magazyn</b>Symuluje baterię: 10 szaf × 416 ogniw LFP 280 Ah, logikę BMS, chłodzenie, limity napięć i temperatur oraz ukryte usterki do odnalezienia. Udostępnia dane przez Wi-Fi.</div>
     <div><b>Serwer: reszta systemu</b>Symuluje sieć, transformatory, farmę PV, EMS i PCS oraz serwuje ekrany SCADA. Integracja z danymi z płytki ESP32 jest w toku.</div>
-    <div><b>Prawdziwy magazyn domowy</b>Obok symulacji panel pokazuje na żywo prawdziwe pomiary domowego magazynu energii (bateria LFP 48 V z BMS): napięcia, prąd, napięcia ogniw, temperatury.</div>
+    <div><b>Prawdziwy magazyn domowy</b>Pasek po lewej pokazuje na żywo prawdziwe pomiary domowego magazynu energii (bateria LFP 48 V z BMS): napięcia, prąd, napięcia ogniw, temperatury.</div>
    </div>
-   <p style="margin-top:12px">Ta wersja online działa w całości w przeglądarce. To sama symulacja, bez połączenia z urządzeniami i bez danych z domu.</p>
+   <p style="margin-top:12px">Ta wersja online: symulacja działa w całości w przeglądarce, a pasek po lewej pokazuje na żywo prawdziwe odczyty domowego magazynu (tylko bateria i PV, tylko odczyt).</p>
   </div>
   <div data-al="en">
    <h3>SCADA simulator: PV farm + battery energy storage (BESS)</h3>
@@ -1098,9 +1141,9 @@ setInterval(() => {
    <div class="dev">
     <div><b>ESP32 board: the battery</b>Simulates the storage: 10 racks × 416 LFP cells 280 Ah, BMS logic, cooling, voltage and temperature limits, and hidden faults to find. Serves its data over Wi-Fi.</div>
     <div><b>Server: the rest</b>Simulates the grid, transformers, PV farm, EMS and PCS, and serves the SCADA screens. Integration with the ESP32 board's data is in progress.</div>
-    <div><b>Real home battery</b>Next to the simulation the panel shows live measurements from a real home energy storage (48 V LFP battery with BMS): voltages, current, cell voltages, temperatures.</div>
+    <div><b>Real home battery</b>The strip on the left shows live measurements from a real home energy storage (48 V LFP battery with BMS): voltages, current, cell voltages, temperatures.</div>
    </div>
-   <p style="margin-top:12px">This online version runs entirely in the browser. It is the simulation only, with no connection to the devices and no home data.</p>
+   <p style="margin-top:12px">This online version: the simulation runs entirely in the browser, and the strip on the left shows live real readings from the home battery (battery and PV only, read-only).</p>
   </div>
   <div class="foot"><small data-al="pl">Przełącznik PL / EN / PL+EN jest w nagłówku.</small><small data-al="en">PL / EN / PL+EN switch is in the header.</small><button class="go" id="aboutGo">Uruchom symulację / Start</button></div>
  </div>
