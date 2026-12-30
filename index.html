@@ -253,6 +253,14 @@ html.dark #feed.new{animation-name:fnewd} @keyframes fnewd{50%{background:#6b4f0
   ["Pora roku", "Season"], ["wiosna", "spring"], ["jesień", "autumn"], ["jesien", "autumn"], ["zima", "winter"], ["lato", "summer"], ["styczeń", "January"], ["luty", "February"], ["marzec", "March"], ["kwiecień", "April"], ["czerwiec", "June"], ["lipiec", "July"], ["sierpień", "August"], ["wrzesień", "September"], ["październik", "October"], ["listopad", "November"], ["grudzień", "December"], ["(maj)", "(May)"],
     ["UPS rozładowany — sterowanie i łączność wyłączone", "UPS depleted — control and communication off"], ["Zasilanie sterowania przywrócone", "Control power restored"], ["Chłodzenie ", "Cooling "], ["falowniki ", "inverters "], ["zewn. ", "outdoor "], ["UPS ok. ", "UPS approx. "], ["bateria 20 kWh", "battery 20 kWh"], ["sterowanie", "control"], ["transformatory", "transformers"], ["falowniki PV", "PV inverters"], ["Temperatura zewn.", "Outdoor temperature"], ["Rezerwa:", "Backup:"], ["PV rezerwowe", "backup PV"], ["bateria rezerwowa", "backup battery"], ["na samym UPS ok.", "on UPS alone approx."], [" · inne ", " · other "],
     ["BMS (płytka ESP32)", "BMS (ESP32 board)"], ["płytka ESP32", "ESP32 board"], ["Komunikacja przywrócona", "Communication restored"], ["Brak odpowiedzi — zerwana komunikacja", "No response — communication lost"], ["BMS płytki: szafa odłączona", "Board BMS: rack disconnected"], ["BMS płytki wyłączył szafę", "Board BMS switched the rack off"], ["BMS płytki: awaria pompy chłodzenia", "Board BMS: cooling pump failure"], ["Błąd BMS — szafy odłączone", "BMS fault — racks disconnected"], ["Operator skasował awarię — reset BMS", "Operator cleared the fault — BMS reset"], ["BMS płytki: ", "Board BMS: "], ["Gorny limit", "Upper limit"], ["Dolny limit", "Lower limit"], ["Brak polecen z EMS - stop", "No EMS commands - stop"], ["Przegrzanie: szafa", "Overheating: rack"], ["Awaria pompy", "Pump failure"], ["Dodano usterke ogniwa", "Cell fault added"], ["SERWIS: znajdz usterke!", "SERVICE: find the fault!"], ["Zle, szukaj dalej", "Wrong, keep looking"],
+    ["Energia w magazynie", "Energy stored"], ["Rozładuje się za", "Empty in"], ["Pełny za", "Full in"], ["Magazyn czeka", "Storage idle"],
+  ["PV dziś", "PV today"], ["Dziś do sieci / z sieci", "Today export / import"], ["Kanał OSD / rynek: brak nowych komunikatów", "DSO / market feed: no new messages"],
+  ["noc", "night"], ["chmury", "clouds"], ["Potwierdzenie dla OSD: polecenie przyjęte i realizowane", "Confirmation to DSO: command accepted and executed"],
+  ["Zniesiono ograniczenie generacji", "Generation limit lifted"], ["(nadwyżka w sieci)", "(grid surplus)"],
+  ["Automatyczny restart PCS — komunikacja z BMS stabilna od 30 s", "Automatic PCS restart — BMS communication stable for 30 s"],
+  ["Pora roku", "Season"], ["wiosna", "spring"], ["jesień", "autumn"], ["jesien", "autumn"], ["zima", "winter"], ["lato", "summer"], ["styczeń", "January"], ["luty", "February"], ["marzec", "March"], ["kwiecień", "April"], ["czerwiec", "June"], ["lipiec", "July"], ["sierpień", "August"], ["wrzesień", "September"], ["październik", "October"], ["listopad", "November"], ["grudzień", "December"], ["(maj)", "(May)"],
+    ["UPS rozładowany — sterowanie i łączność wyłączone", "UPS depleted — control and communication off"], ["Zasilanie sterowania przywrócone", "Control power restored"], ["Chłodzenie ", "Cooling "], ["falowniki ", "inverters "], ["zewn. ", "outdoor "], ["UPS ok. ", "UPS approx. "], ["bateria 20 kWh", "battery 20 kWh"], ["sterowanie", "control"], ["transformatory", "transformers"], ["falowniki PV", "PV inverters"], ["Temperatura zewn.", "Outdoor temperature"], ["Rezerwa:", "Backup:"], ["PV rezerwowe", "backup PV"], ["bateria rezerwowa", "backup battery"], ["na samym UPS ok.", "on UPS alone approx."], [" · inne ", " · other "],
+    ["BMS (płytka ESP32)", "BMS (ESP32 board)"], ["płytka ESP32", "ESP32 board"], ["Komunikacja przywrócona", "Communication restored"], ["Brak odpowiedzi — zerwana komunikacja", "No response — communication lost"], ["BMS płytki: szafa odłączona", "Board BMS: rack disconnected"], ["BMS płytki wyłączył szafę", "Board BMS switched the rack off"], ["BMS płytki: awaria pompy chłodzenia", "Board BMS: cooling pump failure"], ["Błąd BMS — szafy odłączone", "BMS fault — racks disconnected"], ["Operator skasował awarię — reset BMS", "Operator cleared the fault — BMS reset"], ["BMS płytki: ", "Board BMS: "], ["Gorny limit", "Upper limit"], ["Dolny limit", "Lower limit"], ["Brak polecen z EMS - stop", "No EMS commands - stop"], ["Przegrzanie: szafa", "Overheating: rack"], ["Awaria pompy", "Pump failure"], ["Dodano usterke ogniwa", "Cell fault added"], ["SERWIS: znajdz usterke!", "SERVICE: find the fault!"], ["Zle, szukaj dalej", "Wrong, keep looking"],
       // --- zdania (najdłuższe najpierw) ---
     ["Magazyn sam tworzy napięcie i zasila potrzeby własne", "The BESS forms the grid itself and supplies auxiliary load"],
     ["PRACA WYSPOWA (UPS) — sieć OSD niedostępna", "ISLAND MODE (UPS) — DSO grid unavailable"],
@@ -380,7 +388,7 @@ html.dark #feed.new{animation-name:fnewd} @keyframes fnewd{50%{background:#6b4f0
     ["Najpierw odblokuj E-STOP.", "Release E-STOP first."], ["Nie można skasować — dalej brak danych z BMS.", "Cannot reset — still no BMS data."],
     ["Brak łącza z OSD — polecenie nie dotarło do EMS.", "No DSO link — command did not reach the EMS."],
     // etykiety
-    ["Farma PV 1 MWp + BESS 500 kW / 860 kWh — SCADA", "PV plant 1 MWp + BESS 500 kW / 860 kWh — SCADA"], ["SYMULACJA", "SIMULATION"], ["Farma PV", "PV plant"], ["Zakład", "Factory"],
+    ["Farma PV 1 MWp + BESS 500 kW / 5 MWh — SCADA", "PV plant 1 MWp + BESS 500 kW / 5 MWh — SCADA"], ["SYMULACJA", "SIMULATION"], ["Farma PV", "PV plant"], ["Zakład", "Factory"],
     ["Czas symulacji", "Simulation time"], ["Tryb EMS", "EMS mode"], ["Alarmy: ", "Alarms: "],
     ["Do sieci (M1)", "To grid (M1)"], ["PV / dostępne", "PV / available"], ["Magazyn moc", "BESS power"], ["SOC magazynu", "BESS SOC"], ["Cena energii", "Energy price"], ["Polecenie OSD", "DSO command"], ["Przychód dziś", "Revenue today"],
     ["Schemat elektryczny", "Single-line diagram"], ["Sieć komunikacyjna", "Communication network"], ["Magazyn — racki", "BESS — racks"], ["Trend", "Trend"],
@@ -403,7 +411,7 @@ html.dark #feed.new{animation-name:fnewd} @keyframes fnewd{50%{background:#6b4f0
     ["SIEĆ OSD 15 kV", "DSO GRID 15 kV"], ["Rozdzielnia SN 15 kV", "MV switchgear 15 kV"], ["Sekcja A 0,4 kV (PV)", "Section A 0.4 kV (PV)"], ["Sekcja B 0,4 kV (magazyn, potrzeby własne)", "Section B 0.4 kV (BESS, auxiliaries)"],
     ["oddajemy do sieci", "exporting to grid"], ["pobieramy z sieci", "importing from grid"], ["(szacunek)", "(estimate)"],
     ["SZR zadziałał: ", "ATS operated: "], ["SZR: przełączanie…", "ATS: switching…"], ["SZR: czuwa (QS normalnie otwarte)", "ATS: armed (QS normally open)"],
-    ["obciążenie ", "load "], ["uszkodzony", "faulty"], ["wyłączony", "off"], ["Magazyn 860 kWh", "BESS 860 kWh"], ["(brak BMS)", "(no BMS)"], ["(ogr. z ", "(limited from "],
+    ["obciążenie ", "load "], ["uszkodzony", "faulty"], ["wyłączony", "off"], ["Magazyn 5 MWh", "BESS 5 MWh"], ["(brak BMS)", "(no BMS)"], ["(ogr. z ", "(limited from "],
     ["BRAK NAPIĘCIA OSD", "NO DSO VOLTAGE"], ["NAPIĘCIE OK · Q0 OTWARTY", "VOLTAGE OK · Q0 OPEN"], ["ODDAJEMY ", "EXPORTING "], ["POBIERAMY ", "IMPORTING "],
     ["AWARIA — ZABEZPIECZENIE", "FAULT — PROTECTION"], ["WYŁĄCZONY", "OFF"], ["PRZECIĄŻENIE", "OVERLOAD"], ["PRACUJE SAM (N-1)", "RUNNING ALONE (N-1)"], ["PRACUJE", "RUNNING"],
     ["BRAK KOMUNIKACJI BMS", "NO BMS COMMS"], ["BRAK KOMUNIKACJI", "NO COMMS"], ["BRAK KOM.", "NO COMMS"], ["BEZ NAPIĘCIA", "DE-ENERGISED"], ["ZAŁĄCZANIE ZA ", "RECONNECT IN "], ["OGRANICZONY DO 0", "LIMITED TO 0"], ["OGRANICZONY", "CURTAILED"],
@@ -464,7 +472,7 @@ html.dark #feed.new{animation-name:fnewd} @keyframes fnewd{50%{background:#6b4f0
 </head>
 <body>
 <header>
-  <h1>Farma PV 1 MWp + BESS 500 kW / 860 kWh — SCADA</h1><span class="sim">SYMULACJA</span>
+  <h1>Farma PV 1 MWp + BESS 500 kW / 5 MWh — SCADA</h1><span class="sim">SYMULACJA</span>
   <button id="aboutBtn" class="ver">O projekcie / About</button>
   <span class="sp"></span>
   <div class="kv"><span>Czas symulacji</span><b id="clock">--</b></div>
@@ -555,7 +563,8 @@ const $ = id => document.getElementById(id);
 const f0 = v => Math.round(v).toLocaleString("pl-PL");
 const f1 = v => v.toLocaleString("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const NS = 240, AH = 280, RCELL = 0.0003, PMAX = 500, TRKVA = 1250, PEXP = 1000, TRCAP = 1210;
+const NS = 240, AH = 1628,   /* 4 kontenery × 240 ogniw szeregowo × 1628 Ah (równoległe łańcuchy 280 Ah) ≈ 5,0 MWh */
+     _AH0 = 280, RCELL = 0.0003, PMAX = 500, TRKVA = 1250, PEXP = 1000, TRCAP = 1210;
 const OCVT = [[0, 2.9], [.05, 3.15], [.1, 3.2], [.2, 3.25], [.3, 3.27], [.4, 3.29], [.5, 3.3], [.6, 3.31], [.7, 3.32], [.8, 3.33], [.9, 3.35], [.95, 3.4], [1, 3.5]];
 function ocv(s) { s = clamp(s, 0, 1); for (let i = 1; i < OCVT.length; i++) if (s <= OCVT[i][0]) { const [a, va] = OCVT[i - 1], [b, vb] = OCVT[i]; return va + (vb - va) * (s - a) / (b - a); } return 3.5; }
 const hourOf = t => { const d = new Date(t); return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600; };
@@ -681,7 +690,7 @@ function step(dt) {
     S.pvAv[i] = pvRun[i] ? 500 * irr * (i ? 0.97 : 1) : 0;
   }
   // potrzeby własne
-  // ---- potrzeby własne rozbite na odbiory (orientacyjnie, farma 1 MWp + BESS 860 kWh) ----
+  // ---- potrzeby własne rozbite na odbiory (orientacyjnie, farma 1 MWp + BESS 5 MWh) ----
   const mon = monthOf(), hh = hourOf(S.t);
   const tAmb = [-1, 0, 4, 9, 14, 17, 19, 19, 14, 9, 4, 0][mon] + 5 * Math.sin(Math.PI * (hh - 9) / 12);
   const pcsRun = ["PRACA", "WYSPA", "ROZRUCH", "SYNCHRONIZACJA"].includes(S.pcs);
@@ -862,7 +871,7 @@ function buildSld() {
   <text x="650" y="360" text-anchor="middle" class="lbn">Potrzeby własne</text><text x="650" y="375" text-anchor="middle" class="lbv" id="pwV">--</text>
   <rect id="pcsBox" x="750" y="304" width="60" height="36" class="box"/><text x="780" y="320" text-anchor="middle" class="lbn">PCS</text><text x="780" y="333" text-anchor="middle" class="lbl">AC/DC</text>
   <text x="816" y="314" class="lbn">PCS 500 kW</text><text x="816" y="329" class="lbv" id="pcsV">--</text>
-  <text x="684" y="420" text-anchor="end" class="lbn">Magazyn 860 kWh</text><text x="684" y="435" text-anchor="end" class="lbv" id="batV">--</text>`;
+  <text x="684" y="420" text-anchor="end" class="lbn">Magazyn 5 MWh</text><text x="684" y="435" text-anchor="end" class="lbv" id="batV">--</text>`;
   for (let i = 0; i < 4; i++) { const x = 705 + i * 45; s += `<rect id="rr${i}" x="${x - 13}" y="402" width="26" height="40" class="box"/><rect id="rf${i}" x="${x - 10}" y="405" width="20" height="34" style="fill:#5b8a6b"/><text x="${x}" y="456" text-anchor="middle" class="lbl">R${i + 1}</text>`; }
   for (const [k, x, y, tx, ty, an] of BRKS) s += `<g class="brk" id="b_${k}" data-b="${k}"><rect x="${x - 8}" y="${y - 8}" width="16" height="16"/><text x="${tx}" y="${ty}" text-anchor="${an}" id="bt_${k}">${k}</text></g>`;
   s += Object.keys(BDG).map(k => `<g class="bdg" id="bg_${k}"><rect height="16" rx="3"/><text></text></g>`).join("");
@@ -930,7 +939,7 @@ function fmtH(h) { if (!isFinite(h) || h > 99) return "—"; const m = Math.roun
 const MWh = x => (x / 1000).toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 let feedTop = "", feedNew = 0;
 function renderExtra() {
-  const CAPK = 860, on = S.racks.filter(r => r.on && !r.trip), soc = S.racks.reduce((a, r) => a + r.soc, 0) / S.racks.length;
+  const CAPK = 5000, on = S.racks.filter(r => r.on && !r.trip), soc = S.racks.reduce((a, r) => a + r.soc, 0) / S.racks.length;
   const E = soc * CAPK, pb = S.pb || 0, E0 = S.eD || { pv: 0, dis: 0, chg: 0, exp: 0, imp: 0 };
   let lab = "Magazyn czeka", val = "—";
   if (pb > 2) { const h = Math.max(0, E - 0.05 * CAPK) / pb; lab = "Rozładuje się za"; val = fmtH(h) + (h < 99 ? " <small>ok. " + new Date(S.t + h * 3.6e6).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }) + "</small>" : ""); }
@@ -1012,7 +1021,7 @@ function render() {
   badge("pcs", !pOk ? "BRAK KOMUNIKACJI" : S.pcs === "PRACA" ? (S.pb > 2 ? "ROZŁADOWUJE ↑" : S.pb < -2 ? "ŁADUJE ↓" : "GOTOWY · 0 kW") : S.pcs === "WYSPA" ? "WYSPA (UPS)" : S.pcs === "ROZRUCH" ? "ROZRUCH…" : S.pcs === "SYNCHRONIZACJA" ? "SYNCHRONIZACJA…" : S.pcs === "AWARIA" ? "AWARIA" : "POSTÓJ",
     !pOk ? "cm" : S.pcs === "PRACA" ? (Math.abs(S.pb) > 2 ? "run" : "info") : S.pcs === "WYSPA" ? "isl" : ["ROZRUCH", "SYNCHRONIZACJA"].includes(S.pcs) ? "pend" : S.pcs === "AWARIA" ? "trip" : "");
   const bOk = cm("bau"), soc = S.racks.reduce((a, r) => a + r.soc, 0) / 4;
-  $("batV").textContent = bOk ? "SOC " + f1(soc * 100) + " % · " + f0(soc * 860) + " kWh" : "SOC ? (brak BMS)";
+  $("batV").textContent = bOk ? "SOC " + f1(soc * 100) + " % · " + f0(soc * 5000) + " kWh" : "SOC ? (brak BMS)";
   S.racks.forEach((r, i) => {
     const ok = bOk && cm("can" + i);
     setCls($("rr" + i), "box", !ok ? "cm" : r.trip ? "trip" : !r.on ? "" : S.pcs === "PRACA" || S.pcs === "WYSPA" ? (Math.abs(r.i) > 1 ? "run" : "") : S.pcs === "ROZRUCH" ? "pend" : "");
@@ -1294,7 +1303,7 @@ setInterval(() => {
    <h4>Jak to jest zbudowane w laboratorium</h4>
    <p>Poszczególne części systemu symulują osobne urządzenia, które fizycznie komunikują się ze sobą przez sieć:</p>
    <div class="dev">
-    <div><b>Płytka ESP32: magazyn</b>Pełni rolę magazynu: 4 szafy × 240 ogniw LFP 280 Ah (860 kWh), logika BMS, chłodzenie, limity napięć i temperatur, ukryte usterki do odnalezienia. Dioda pokazuje stan pracy. Co sekundę wymienia dane z serwerem przez Wi-Fi: wysyła odczyty BMS, odbiera zadany prąd PCS.</div>
+    <div><b>Płytka ESP32: magazyn</b>Pełni rolę magazynu: 4 kontenery × 240 ogniw LFP 1628 Ah (5 MWh), logika BMS, chłodzenie, limity napięć i temperatur, ukryte usterki do odnalezienia. Dioda pokazuje stan pracy. Co sekundę wymienia dane z serwerem przez Wi-Fi: wysyła odczyty BMS, odbiera zadany prąd PCS.</div>
     <div><b>Serwer: reszta systemu</b>Symuluje sieć, transformatory, farmę PV, EMS i PCS oraz serwuje ekrany SCADA. Zerwanie łącza z płytką wyłącza PCS (jak w prawdziwej instalacji), a EMS sam go uruchamia, gdy łącze jest znów stabilne.</div>
     <div><b>Prawdziwy magazyn domowy</b>Pasek po lewej pokazuje na żywo prawdziwe pomiary domowego magazynu energii (bateria LFP 48 V z BMS): napięcia, prąd, napięcia ogniw, temperatury.</div>
    </div>
@@ -1310,7 +1319,7 @@ setInterval(() => {
    <h4>How the lab is built</h4>
    <p>Separate devices simulate the parts of the system and physically talk to each other over the network:</p>
    <div class="dev">
-    <div><b>ESP32 board: the battery</b>Acts as the storage: 4 racks × 240 LFP cells 280 Ah (860 kWh), BMS logic, cooling, voltage and temperature limits, hidden faults to find. An LED shows the operating state. Every second it exchanges data with the server over Wi-Fi: sends BMS readings, receives the PCS current setpoint.</div>
+    <div><b>ESP32 board: the battery</b>Acts as the storage: 4 containers × 240 LFP cells 1628 Ah (5 MWh), BMS logic, cooling, voltage and temperature limits, hidden faults to find. An LED shows the operating state. Every second it exchanges data with the server over Wi-Fi: sends BMS readings, receives the PCS current setpoint.</div>
     <div><b>Server: the rest</b>Simulates the grid, transformers, PV farm, EMS and PCS, and serves the SCADA screens. Losing the link to the board trips the PCS (as in a real plant), and the EMS restarts it once the link is stable again.</div>
     <div><b>Real home battery</b>The strip on the left shows live measurements from a real home energy storage (48 V LFP battery with BMS): voltages, current, cell voltages, temperatures.</div>
    </div>
