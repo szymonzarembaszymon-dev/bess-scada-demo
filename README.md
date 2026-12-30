@@ -4,4 +4,4 @@ Interactive training SCADA / HMI screen for a 1 MWp solar farm with a 500 kW / 8
 
 **Live demo:** https://szymonzarembaszymon-dev.github.io/bess-scada-demo/
 
-Runs entirely in the browser, single HTML file, no installation.
+Runs entirely in the browser, single HTML file, no installation. Demo available until 13 Jan 2027.
