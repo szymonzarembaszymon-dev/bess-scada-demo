@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <title>Farma PV + BESS – SCADA (symulacja)</title>
-<meta name="claude:search" content="Interactive training SCADA / HMI screen simulating a 1 MWp solar farm with a 500 kW battery energy storage system, two transformers with automatic transfer, island (UPS) mode, EMS and grid-operator commands. Users click breakers, inject electrical and communication faults and watch power flows and fault paths. Polish and English.">
+<meta name="claude:search" content="Interactive training SCADA / HMI screen simulating a 1 MWp solar farm with a 1.25 MW / 5 MWh battery energy storage system, two transformers with automatic transfer, island (UPS) mode, EMS and grid-operator commands. Users click breakers, inject electrical and communication faults and watch power flows and fault paths. Polish and English.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{
@@ -261,6 +261,15 @@ html.dark #feed.new{animation-name:fnewd} @keyframes fnewd{50%{background:#6b4f0
   ["Pora roku", "Season"], ["wiosna", "spring"], ["jesień", "autumn"], ["jesien", "autumn"], ["zima", "winter"], ["lato", "summer"], ["styczeń", "January"], ["luty", "February"], ["marzec", "March"], ["kwiecień", "April"], ["czerwiec", "June"], ["lipiec", "July"], ["sierpień", "August"], ["wrzesień", "September"], ["październik", "October"], ["listopad", "November"], ["grudzień", "December"], ["(maj)", "(May)"],
     ["UPS rozładowany — sterowanie i łączność wyłączone", "UPS depleted — control and communication off"], ["Zasilanie sterowania przywrócone", "Control power restored"], ["Chłodzenie ", "Cooling "], ["falowniki ", "inverters "], ["zewn. ", "outdoor "], ["UPS ok. ", "UPS approx. "], ["bateria 20 kWh", "battery 20 kWh"], ["sterowanie", "control"], ["transformatory", "transformers"], ["falowniki PV", "PV inverters"], ["Temperatura zewn.", "Outdoor temperature"], ["Rezerwa:", "Backup:"], ["PV rezerwowe", "backup PV"], ["bateria rezerwowa", "backup battery"], ["na samym UPS ok.", "on UPS alone approx."], [" · inne ", " · other "],
     ["BMS (płytka ESP32)", "BMS (ESP32 board)"], ["płytka ESP32", "ESP32 board"], ["Komunikacja przywrócona", "Communication restored"], ["Brak odpowiedzi — zerwana komunikacja", "No response — communication lost"], ["BMS płytki: szafa odłączona", "Board BMS: rack disconnected"], ["BMS płytki wyłączył szafę", "Board BMS switched the rack off"], ["BMS płytki: awaria pompy chłodzenia", "Board BMS: cooling pump failure"], ["Błąd BMS — szafy odłączone", "BMS fault — racks disconnected"], ["Operator skasował awarię — reset BMS", "Operator cleared the fault — BMS reset"], ["BMS płytki: ", "Board BMS: "], ["Gorny limit", "Upper limit"], ["Dolny limit", "Lower limit"], ["Brak polecen z EMS - stop", "No EMS commands - stop"], ["Przegrzanie: szafa", "Overheating: rack"], ["Awaria pompy", "Pump failure"], ["Dodano usterke ogniwa", "Cell fault added"], ["SERWIS: znajdz usterke!", "SERVICE: find the fault!"], ["Zle, szukaj dalej", "Wrong, keep looking"],
+    ["Przychód dziś / razem", "Revenue today / total"], ["Do sieci / z sieci: dziś · razem", "Export / import: today · total"], ["PV dziś · razem", "PV today · total"], ["razem", "total"], [" mln", " M"],
+  ["Energia w magazynie", "Energy stored"], ["Rozładuje się za", "Empty in"], ["Pełny za", "Full in"], ["Magazyn czeka", "Storage idle"],
+  ["PV dziś", "PV today"], ["Dziś do sieci / z sieci", "Today export / import"], ["Kanał OSD / rynek: brak nowych komunikatów", "DSO / market feed: no new messages"],
+  ["noc", "night"], ["chmury", "clouds"], ["Potwierdzenie dla OSD: polecenie przyjęte i realizowane", "Confirmation to DSO: command accepted and executed"],
+  ["Zniesiono ograniczenie generacji", "Generation limit lifted"], ["(nadwyżka w sieci)", "(grid surplus)"],
+  ["Automatyczny restart PCS — komunikacja z BMS stabilna od 30 s", "Automatic PCS restart — BMS communication stable for 30 s"],
+  ["Pora roku", "Season"], ["wiosna", "spring"], ["jesień", "autumn"], ["jesien", "autumn"], ["zima", "winter"], ["lato", "summer"], ["styczeń", "January"], ["luty", "February"], ["marzec", "March"], ["kwiecień", "April"], ["czerwiec", "June"], ["lipiec", "July"], ["sierpień", "August"], ["wrzesień", "September"], ["październik", "October"], ["listopad", "November"], ["grudzień", "December"], ["(maj)", "(May)"],
+    ["UPS rozładowany — sterowanie i łączność wyłączone", "UPS depleted — control and communication off"], ["Zasilanie sterowania przywrócone", "Control power restored"], ["Chłodzenie ", "Cooling "], ["falowniki ", "inverters "], ["zewn. ", "outdoor "], ["UPS ok. ", "UPS approx. "], ["bateria 20 kWh", "battery 20 kWh"], ["sterowanie", "control"], ["transformatory", "transformers"], ["falowniki PV", "PV inverters"], ["Temperatura zewn.", "Outdoor temperature"], ["Rezerwa:", "Backup:"], ["PV rezerwowe", "backup PV"], ["bateria rezerwowa", "backup battery"], ["na samym UPS ok.", "on UPS alone approx."], [" · inne ", " · other "],
+    ["BMS (płytka ESP32)", "BMS (ESP32 board)"], ["płytka ESP32", "ESP32 board"], ["Komunikacja przywrócona", "Communication restored"], ["Brak odpowiedzi — zerwana komunikacja", "No response — communication lost"], ["BMS płytki: szafa odłączona", "Board BMS: rack disconnected"], ["BMS płytki wyłączył szafę", "Board BMS switched the rack off"], ["BMS płytki: awaria pompy chłodzenia", "Board BMS: cooling pump failure"], ["Błąd BMS — szafy odłączone", "BMS fault — racks disconnected"], ["Operator skasował awarię — reset BMS", "Operator cleared the fault — BMS reset"], ["BMS płytki: ", "Board BMS: "], ["Gorny limit", "Upper limit"], ["Dolny limit", "Lower limit"], ["Brak polecen z EMS - stop", "No EMS commands - stop"], ["Przegrzanie: szafa", "Overheating: rack"], ["Awaria pompy", "Pump failure"], ["Dodano usterke ogniwa", "Cell fault added"], ["SERWIS: znajdz usterke!", "SERVICE: find the fault!"], ["Zle, szukaj dalej", "Wrong, keep looking"],
       // --- zdania (najdłuższe najpierw) ---
     ["Magazyn sam tworzy napięcie i zasila potrzeby własne", "The BESS forms the grid itself and supplies auxiliary load"],
     ["PRACA WYSPOWA (UPS) — sieć OSD niedostępna", "ISLAND MODE (UPS) — DSO grid unavailable"],
@@ -388,7 +397,7 @@ html.dark #feed.new{animation-name:fnewd} @keyframes fnewd{50%{background:#6b4f0
     ["Najpierw odblokuj E-STOP.", "Release E-STOP first."], ["Nie można skasować — dalej brak danych z BMS.", "Cannot reset — still no BMS data."],
     ["Brak łącza z OSD — polecenie nie dotarło do EMS.", "No DSO link — command did not reach the EMS."],
     // etykiety
-    ["Farma PV 1 MWp + BESS 500 kW / 5 MWh — SCADA", "PV plant 1 MWp + BESS 500 kW / 5 MWh — SCADA"], ["SYMULACJA", "SIMULATION"], ["Farma PV", "PV plant"], ["Zakład", "Factory"],
+    ["Farma PV 1 MWp + BESS 1,25 MW / 5 MWh — SCADA", "PV plant 1 MWp + BESS 1.25 MW / 5 MWh — SCADA"], ["SYMULACJA", "SIMULATION"], ["Farma PV", "PV plant"], ["Zakład", "Factory"],
     ["Czas symulacji", "Simulation time"], ["Tryb EMS", "EMS mode"], ["Alarmy: ", "Alarms: "],
     ["Do sieci (M1)", "To grid (M1)"], ["PV / dostępne", "PV / available"], ["Magazyn moc", "BESS power"], ["SOC magazynu", "BESS SOC"], ["Cena energii", "Energy price"], ["Polecenie OSD", "DSO command"], ["Przychód dziś", "Revenue today"],
     ["Schemat elektryczny", "Single-line diagram"], ["Sieć komunikacyjna", "Communication network"], ["Magazyn — racki", "BESS — racks"], ["Trend", "Trend"],
@@ -472,7 +481,7 @@ html.dark #feed.new{animation-name:fnewd} @keyframes fnewd{50%{background:#6b4f0
 </head>
 <body>
 <header>
-  <h1>Farma PV 1 MWp + BESS 500 kW / 5 MWh — SCADA</h1><span class="sim">SYMULACJA</span>
+  <h1>Farma PV 1 MWp + BESS 1,25 MW / 5 MWh — SCADA</h1><span class="sim">SYMULACJA</span>
   <button id="aboutBtn" class="ver">O projekcie / About</button>
   <span class="sp"></span>
   <div class="kv"><span>Czas symulacji</span><b id="clock">--</b></div>
@@ -530,7 +539,7 @@ html.dark #feed.new{animation-name:fnewd} @keyframes fnewd{50%{background:#6b4f0
     <div class="sec"><h2>Tryb EMS</h2>
       <div class="row" id="modes"><button data-m="ARB">Arbitraż cenowy</button><button data-m="PV">Sprzedaż PV</button><button data-m="MAN">Ręczny</button></div>
       <div class="kv"><span>Moc zadana (tryb ręczny, + oddaje)</span><b id="manV">0 kW</b></div>
-      <input type="range" id="man" min="-500" max="500" step="10" value="0"></div>
+      <input type="range" id="man" min="-1250" max="1250" step="25" value="0"></div>
     <div class="sec"><h2>Warunki (symulacja)</h2>
       <div class="kv"><span>Nasłonecznienie</span><b id="sunV">100 %</b></div>
       <input type="range" id="sun" min="0" max="120" step="5" value="100">
@@ -564,7 +573,7 @@ const f0 = v => Math.round(v).toLocaleString("pl-PL");
 const f1 = v => v.toLocaleString("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const NS = 240, AH = 1628,   /* 4 kontenery × 240 ogniw szeregowo × 1628 Ah (równoległe łańcuchy 280 Ah) ≈ 5,0 MWh */
-     _AH0 = 280, RCELL = 0.0003, PMAX = 500, TRKVA = 1250, PEXP = 1000, TRCAP = 1210;
+     _AH0 = 280, RCELL = 0.0003, PMAX = 1250, TRKVA = 1250, PEXP = 1000, TRCAP = 1210;
 const OCVT = [[0, 2.9], [.05, 3.15], [.1, 3.2], [.2, 3.25], [.3, 3.27], [.4, 3.29], [.5, 3.3], [.6, 3.31], [.7, 3.32], [.8, 3.33], [.9, 3.35], [.95, 3.4], [1, 3.5]];
 function ocv(s) { s = clamp(s, 0, 1); for (let i = 1; i < OCVT.length; i++) if (s <= OCVT[i][0]) { const [a, va] = OCVT[i - 1], [b, vb] = OCVT[i]; return va + (vb - va) * (s - a) / (b - a); } return 3.5; }
 const hourOf = t => { const d = new Date(t); return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600; };
@@ -581,7 +590,7 @@ const S = {
   osdLim: null, recall: null,
   pb: 0, pbT: 0, pv: [0, 0], pvAv: [0, 0], pvLim: [500, 500], pvHold: [0, 0], pvSrc: ["g", "g"], pg: 0, pw: 10, T: [0, 0], qs: 0, L: PEXP,
   racks: [0, 1, 2, 3].map(i => ({ soc: 0.62 + i * 0.004, t: 26 + i * 0.4, dv: 12 + i * 2, on: true, trip: "", soh: [98.6, 98.3, 98.0, 97.7][i], i: 0, v: 0 })),
-  szr: "", szrT: 0, ups: 120, rev: 0, eD: { pv: 0, dis: 0, chg: 0, exp: 0, imp: 0 }, feed: [], day: new Date().getDate(), note: ["", "", ""], en: new Set(), g0: new Set(), island: false, trOver: false, price: 0, irr: 0,
+  szr: "", szrT: 0, ups: 120, rev: 0, revT: 0, eT: { exp: 0, imp: 0, pv: 0 }, eD: { pv: 0, dis: 0, chg: 0, exp: 0, imp: 0 }, feed: [], day: new Date().getDate(), note: ["", "", ""], en: new Set(), g0: new Set(), island: false, trOver: false, price: 0, irr: 0,
 };
 S.season = "auto";
 const cm = k => S.com[k] && (["m1", "mpw", "met", "hvac"].includes(k) ? S.com.rs : true) && S.com.ems;
@@ -788,8 +797,9 @@ function step(dt) {
   S.T = [t1 && en.has("SN") ? loss(T1) : 0, t2 && en.has("SN") ? loss(T2) : 0]; S.qs = qs;
   S.pg = S.brk.Q0 && !S.flt.grid ? S.T[0] + S.T[1] : 0;
   S.rev += S.pg * price / 1000 * dt / 3600;
+  S.revT = (S.revT || 0) + S.pg * price / 1000 * dt / 3600;   // przychód narastająco od startu
   { const hD = dt / 3600, E = S.eD || (S.eD = { pv: 0, dis: 0, chg: 0, exp: 0, imp: 0 });
-    E.pv += (S.pv[0] + S.pv[1]) * hD; if (S.pb > 0) E.dis += S.pb * hD; else E.chg -= S.pb * hD;
+    E.pv += (S.pv[0] + S.pv[1]) * hD; { const T = S.eT || (S.eT = { exp: 0, imp: 0, pv: 0 }); T.pv += (S.pv[0] + S.pv[1]) * hD; if (S.pg > 0) T.exp += S.pg * hD; else T.imp -= S.pg * hD; } if (S.pb > 0) E.dis += S.pb * hD; else E.chg -= S.pb * hD;
     if (S.pg > 0) E.exp += S.pg * hD; else E.imp -= S.pg * hD; }
   // racki
   const n = ron.length;
@@ -870,7 +880,7 @@ function buildSld() {
   s += `<rect id="pwBox" x="626" y="310" width="48" height="36" class="box"/><text x="650" y="326" text-anchor="middle" class="lbl">PW</text><text x="650" y="339" text-anchor="middle" class="lbl">+UPS</text>
   <text x="650" y="360" text-anchor="middle" class="lbn">Potrzeby własne</text><text x="650" y="375" text-anchor="middle" class="lbv" id="pwV">--</text>
   <rect id="pcsBox" x="750" y="304" width="60" height="36" class="box"/><text x="780" y="320" text-anchor="middle" class="lbn">PCS</text><text x="780" y="333" text-anchor="middle" class="lbl">AC/DC</text>
-  <text x="816" y="314" class="lbn">PCS 500 kW</text><text x="816" y="329" class="lbv" id="pcsV">--</text>
+  <text x="816" y="314" class="lbn">PCS 1250 kW</text><text x="816" y="329" class="lbv" id="pcsV">--</text>
   <text x="684" y="420" text-anchor="end" class="lbn">Magazyn 5 MWh</text><text x="684" y="435" text-anchor="end" class="lbv" id="batV">--</text>`;
   for (let i = 0; i < 4; i++) { const x = 705 + i * 45; s += `<rect id="rr${i}" x="${x - 13}" y="402" width="26" height="40" class="box"/><rect id="rf${i}" x="${x - 10}" y="405" width="20" height="34" style="fill:#5b8a6b"/><text x="${x}" y="456" text-anchor="middle" class="lbl">R${i + 1}</text>`; }
   for (const [k, x, y, tx, ty, an] of BRKS) s += `<g class="brk" id="b_${k}" data-b="${k}"><rect x="${x - 8}" y="${y - 8}" width="16" height="16"/><text x="${tx}" y="${ty}" text-anchor="${an}" id="bt_${k}">${k}</text></g>`;
@@ -897,7 +907,7 @@ function badge(k, txt, cls) {
 // ---------- budowa schematu komunikacji ----------
 const PCOL = { iec104: "#7b1fa2", mtcp: "#1565c0", iec61850: "#00838f", rs: "#e65100", can: "#558b2f", opc: "#546e7a" };
 const NODES = { osd: [450, 30, 230, 40, "Dyspozycja OSD / PSE", "system SCADA operatora sieci"], ems: [450, 130, 200, 44, "EMS + RTU", "sterownik farmy"], scada: [150, 130, 170, 44, "SCADA", "ten ekran"],
-  sw: [450, 225, 300, 34, "Switch LAN farmy", "pierścień światłowodowy"], pcs: [80, 320, 130, 44, "PCS 500 kW", ""], bau: [225, 320, 130, 44, "BAU — BMS główny", ""], pv1: [370, 320, 120, 44, "Falownik PV-1", ""], pv2: [505, 320, 120, 44, "Falownik PV-2", ""],
+  sw: [450, 225, 300, 34, "Switch LAN farmy", "pierścień światłowodowy"], pcs: [80, 320, 130, 44, "PCS 1250 kW", ""], bau: [225, 320, 130, 44, "BAU — BMS główny", ""], pv1: [370, 320, 120, 44, "Falownik PV-1", ""], pv2: [505, 320, 120, 44, "Falownik PV-2", ""],
   zab: [640, 320, 130, 44, "Zabezpieczenia SN", "Q0, QT1, QT2"], can0: [70, 440, 84, 40, "BMU Rack 1", ""], can1: [165, 440, 84, 40, "BMU Rack 2", ""], can2: [260, 440, 84, 40, "BMU Rack 3", ""], can3: [355, 440, 84, 40, "BMU Rack 4", ""],
   m1: [840, 190, 130, 40, "Licznik M1", "rozliczeniowy, adr. 1"], mpw: [840, 260, 130, 40, "Licznik PW", "adr. 2"], met: [840, 330, 130, 40, "Stacja meteo", "adr. 3"], hvac: [840, 400, 130, 40, "Sterownik HVAC", "adr. 4"] };
 const LINKS = [["osd", "M450 50 L450 108", "iec104"], ["scada", "M235 130 L350 130", "opc"], ["ems", "M450 152 L450 208", "mtcp"],
@@ -945,7 +955,7 @@ function renderExtra() {
   if (pb > 2) { const h = Math.max(0, E - 0.05 * CAPK) / pb; lab = "Rozładuje się za"; val = fmtH(h) + (h < 99 ? " <small>ok. " + new Date(S.t + h * 3.6e6).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }) + "</small>" : ""); }
   else if (pb < -2) { const h = Math.max(0, 0.98 * CAPK - E) / -pb; lab = "Pełny za"; val = fmtH(h) + (h < 99 ? " <small>ok. " + new Date(S.t + h * 3.6e6).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }) + "</small>" : ""); }
   $("stat").innerHTML = `<div><span>Energia w magazynie</span><b>${f0(E)} <small>/ ${CAPK} kWh</small></b></div><div><span>${lab}</span><b>${val}</b></div>`
-    + `<div><span>PV dziś</span><b>${MWh(E0.pv)} <small>MWh</small></b></div><div><span>Dziś do sieci / z sieci</span><b>${MWh(E0.exp)} <small>/ ${MWh(E0.imp)} MWh</small></b></div>`;
+    + `<div><span>PV dziś · razem</span><b>${MWh(E0.pv)} <small>· razem ${MWh((S.eT || {}).pv || 0)} MWh</small></b></div><div><span>Do sieci / z sieci: dziś · razem</span><b>${MWh(E0.exp)} <small>/ ${MWh(E0.imp)} · razem ${MWh((S.eT || {}).exp || 0)} / ${MWh((S.eT || {}).imp || 0)} MWh</small></b></div>`;
   const F = S.feed || [], tm = t => new Date(t).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
   const key = F[0] ? F[0].t + F[0].text : "";
   if (key !== feedTop) { if (feedTop) feedNew = Date.now() + 30000; feedTop = key; }
@@ -1042,7 +1052,8 @@ function renderKpi(soc) {
   kpi("kC", f0(S.price) + " <small>zł/MWh</small>", S.price < 0 ? "trip" : S.price >= 600 ? "run" : S.price <= 150 ? "info" : "");
   kpi("kO", !cm("osd") ? "brak łącza" : S.recall ? (S.recall.dir > 0 ? "oddaj +" : "pobierz ") + S.recall.p + " <small>kW · " + Math.ceil((S.recall.until - S.t) / 60000) + " min</small>" : S.osdLim != null ? "limit " + S.osdLim + " <small>kW</small>" : "brak <small>poleceń</small>", !cm("osd") ? "cm" : S.recall || S.osdLim != null ? "warn" : "");
   kpi("kW", S.en.has("PW") ? f1(S.pw) + " <small>kW</small>" : "UPS <small>" + f0(S.ups) + " min</small>", S.en.has("PW") ? (S.island ? "warn" : "run") : "trip");
-  kpi("kR", (S.rev >= 0 ? "" : "−") + Math.abs(S.rev).toLocaleString("pl-PL", { maximumFractionDigits: 0 }) + " <small>zł</small>", S.rev >= 0 ? "run" : "warn");
+  { const zl = x => (x >= 0 ? "" : "−") + Math.abs(x).toLocaleString("pl-PL", { maximumFractionDigits: 0 }), T = S.revT || 0;
+    kpi("kR", zl(S.rev) + ` <small>zł</small><small style="display:block;font-size:12.5px;line-height:1.2;color:var(--mut)">razem ${Math.abs(T) >= 1e5 ? (T / 1e6).toLocaleString("pl-PL", { maximumFractionDigits: 2 }) + " mln" : zl(T)} zł</small>`, S.rev >= 0 ? "run" : "warn"); }
 }
 function renderCom() {
   for (const [id] of LINKS) { if (id === "canbus") continue; const ok = cm(id) || (["m1", "mpw", "met", "hvac"].includes(id) && S.com[id] && !S.com.rs); setCls($("l_" + id), "lk", S.com[id] ? "" : "bad"); }
@@ -1295,7 +1306,7 @@ setInterval(() => {
  <div class="box">
   <div data-al="pl">
    <h3>Symulator SCADA: farma PV + magazyn energii (BESS)</h3>
-   <p>Ćwiczebny ekran operatora (HMI/SCADA) farmy fotowoltaicznej 1 MWp z magazynem energii 500 kW / 860 kWh. Można przełączać wyłączniki, zmieniać nasłonecznienie i ceny energii, wydawać polecenia operatora sieci (OSD) oraz wywoływać awarie elektryczne i awarie komunikacji. Ekran pokazuje przepływ mocy, pracę wyspową (UPS) przy zaniku sieci, przełączenie transformatorów przez SZR i ścieżkę, którą przechodzi błąd.</p>
+   <p>Ćwiczebny ekran operatora (HMI/SCADA) farmy fotowoltaicznej 1 MWp z magazynem energii 1,25 MW / 5 MWh. Można przełączać wyłączniki, zmieniać nasłonecznienie i ceny energii, wydawać polecenia operatora sieci (OSD) oraz wywoływać awarie elektryczne i awarie komunikacji. Ekran pokazuje przepływ mocy, pracę wyspową (UPS) przy zaniku sieci, przełączenie transformatorów przez SZR i ścieżkę, którą przechodzi błąd.</p>
    <h4>Jak komunikuje się prawdziwa instalacja</h4>
    <p>Równolegle do toru mocy biegnie tor sygnałów. Każde łącze to inny protokół, a awaria komunikacji jest w praktyce najczęstszą usterką:</p>
    <div class="chain"><span>OSD (operator sieci)</span><i>IEC 60870-5-104</i><span>EMS / sterownik farmy</span><i>Modbus TCP (LAN)</i><span>PCS (falownik)</span><i>Modbus TCP</i><span>BMS główny (BAU)</span><i>CAN</i><span>BMS szaf</span><i>CAN</i><span>moduły → ogniwa</span></div>
@@ -1311,7 +1322,7 @@ setInterval(() => {
   </div>
   <div data-al="en">
    <h3>SCADA simulator: PV farm + battery energy storage (BESS)</h3>
-   <p>A training operator screen (HMI/SCADA) for a 1 MWp solar farm with a 500 kW / 860 kWh battery energy storage system. You can operate breakers, change irradiance and energy prices, issue grid-operator (DSO) commands and inject electrical and communication faults. The screen shows power flow, island (UPS) operation on grid loss, transformer changeover by the automatic transfer switch, and the path a fault travels.</p>
+   <p>A training operator screen (HMI/SCADA) for a 1 MWp solar farm with a 1.25 MW / 5 MWh battery energy storage system. You can operate breakers, change irradiance and energy prices, issue grid-operator (DSO) commands and inject electrical and communication faults. The screen shows power flow, island (UPS) operation on grid loss, transformer changeover by the automatic transfer switch, and the path a fault travels.</p>
    <h4>How a real installation communicates</h4>
    <p>A signal path runs in parallel with the power path. Each link uses a different protocol, and communication loss is the most common fault in practice:</p>
    <div class="chain"><span>DSO (grid operator)</span><i>IEC 60870-5-104</i><span>EMS / plant controller</span><i>Modbus TCP (LAN)</i><span>PCS (inverter)</span><i>Modbus TCP</i><span>Master BMS (BAU)</span><i>CAN</i><span>Rack BMS</span><i>CAN</i><span>modules → cells</span></div>
