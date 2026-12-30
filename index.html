@@ -39,17 +39,17 @@ header .kv b{font-size:15px;color:#fff;font-variant-numeric:tabular-nums}
 #dom .warn{color:#ffb74d} #dom .ok{color:#7fd39c} #dom .alm{color:#ff6b6b}
 #dom .pill{font-size:11px;padding:1px 7px;border-radius:3px;background:#59626b}
 #dom .pill.on{background:#2e7d4f}
-main{flex:1;display:grid;grid-template-columns:1fr 330px;grid-template-rows:62px 1fr 168px;gap:8px;padding:8px;min-width:0}
+main{flex:1;display:grid;grid-template-columns:1fr 330px;grid-template-rows:84px 1fr 168px;gap:8px;padding:8px;min-width:0}
 .panel{background:var(--panel);border:1px solid #b3b8bd;border-radius:4px;padding:8px 10px;overflow:hidden;position:relative}
 .panel h2{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700}
 svg text{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
-header .ver{background:none;cursor:pointer;font:inherit;font-size:12px;color:#cfd6dc;text-decoration:none;border:1px solid #59626b;padding:3px 9px;border-radius:3px;font-size:12px}
+header a.ver{color:#cfd6dc;text-decoration:none;border:1px solid #59626b;padding:3px 9px;border-radius:3px;font-size:12px}
 header a.ver.cur{background:#2e7d4f;color:#fff;border-color:#2e7d4f;font-weight:700}
 #kpi{grid-column:1;grid-row:1;display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 #kpi .k{background:var(--panel);border:1px solid #b3b8bd;border-radius:4px;padding:5px 8px;border-left:5px solid #9aa0a6;overflow:hidden}
-#kpi .k span{display:block;font-size:11px;color:var(--mut);white-space:nowrap}
-#kpi .k b{display:block;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#kpi .k b small{font-size:11px;font-weight:400;color:var(--mut)}
+#kpi .k span{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap}
+#kpi .k b{display:block;font-size:30px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#kpi .k b small{font-size:13px;font-weight:400;color:var(--mut)}
 #kpi .k.run{border-left-color:#2e7d4f} #kpi .k.warn{border-left-color:#c98a00;background:#fbf0d4} #kpi .k.trip{border-left-color:#c62828;background:#fbe0e0} #kpi .k.info{border-left-color:#2b6cb0} #kpi .k.cm{border-left-color:#7b1fa2;background:#f1e4f6}
 #view{grid-column:1;grid-row:2;display:flex;flex-direction:column;padding-top:6px}
 .tabs{display:flex;gap:4px;margin-bottom:6px}
@@ -62,7 +62,7 @@ header a.ver.cur{background:#2e7d4f;color:#fff;border-color:#2e7d4f;font-weight:
 .vw{display:none;flex:1;min-height:0;flex-direction:column}
 .vw.cur{display:flex}
 .vw svg{flex:1;min-height:0;width:100%}
-#ctl{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+#ctl{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;gap:4px;overflow:hidden}
 #ctl .sec{border-top:1px solid #b3b8bd;padding-top:6px}
 #ctl .sec:first-child{border-top:0;padding-top:0}
 #ctl h2{margin-bottom:4px}
@@ -191,6 +191,41 @@ html.dark #alarms th{background:var(--panel);border-bottom-color:#33404a} html.d
 html.dark .lgd{color:#9aa6b0}
 html.dark #estop:not(.sel){background:#1e252b!important;color:#ff5252!important;border-color:#ff5252!important}
 
+
+/* duże cyfry w kafelkach: kolor wg stanu, awaria i brak komunikacji migają */
+#kpi #kO b{font-size:21px}
+#kpi .k.run b{color:#1e7a3c} #kpi .k.warn b{color:#b07400} #kpi .k.trip b{color:#c62828;animation:kblink 1s steps(2) infinite} #kpi .k.cm b{color:#7b1fa2;animation:kblink 1s steps(2) infinite}
+html.dark #kpi .k.run b{color:#5fd38a} html.dark #kpi .k.warn b{color:#ffc542} html.dark #kpi .k.trip b{color:#ff5a5a} html.dark #kpi .k.cm b{color:#c88cff}
+@keyframes kblink{50%{opacity:.25}}
+
+/* schemat rozciągnięty: napisy i koła kontr-skalowane, linie stałej grubości */
+#sld text,#sld circle,#sld .cs{transform-box:fill-box;transform-origin:center;transform:scale(var(--kx,1),var(--ky,1))}
+#sld path,#sld line,#sld rect,#sld circle{vector-effect:non-scaling-stroke}
+#sld .arr path{stroke:#1d2a22;stroke-width:1}
+#sld .arr{animation:ablink .9s ease-in-out infinite}#sld .arr.idle{display:none}
+@keyframes ablink{50%{opacity:.35}}
+#sld .lbv{font-size:14px}#sld .lbn{font-size:12px}
+
+/* duże wyliczenia + kanał OSD */
+#stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:4px}
+#stat div{background:#eef0f2;border-radius:4px;padding:3px 8px;line-height:1.15}
+#stat span{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap}
+#stat b{font-size:21px;font-variant-numeric:tabular-nums;white-space:nowrap}#stat b small{font-size:12px;font-weight:400;color:var(--mut)}
+#feed{font-size:12.5px;padding:3px 8px;border-radius:4px;background:#e3edf8;border-left:6px solid #2b6cb0;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#feed b{color:#2b6cb0}#feed.new{animation:fnew .8s steps(2) infinite}#feed .old{color:var(--mut);margin-left:14px}
+@keyframes fnew{50%{background:#ffd54f;border-left-color:#e65100}}
+html.dark #stat div{background:#26313a} html.dark #feed{background:#1e2f42} html.dark #feed b{color:#7fb3ff}
+html.dark #feed.new{animation-name:fnewd} @keyframes fnewd{50%{background:#6b4f00;border-left-color:#ffb300}}
+#sld .sun circle{fill:#ffc107;stroke:#e69500}#sld .sun line{stroke:#ffb300;stroke-width:3;stroke-linecap:round}
+#sld .cld path{fill:#cfd8dc;stroke:#78909c;stroke-width:1.5}#sld .moon path{fill:#cfd8dc}
+
+/* ergonomia: stan EMS i kanał OSD w jednym wierszu, wyliczenia pod schematem */
+#nowRow{display:flex;gap:6px;margin-bottom:4px;align-items:stretch}#nowRow #now{flex:1.25;margin-bottom:0;min-width:0}
+#nowRow #feed{flex:1;margin-bottom:0;white-space:normal;line-height:1.3;display:flex;flex-direction:column;justify-content:center;min-width:0}
+#feed .l1,#feed .l2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#feed .l2{color:var(--mut);font-size:11.5px}
+#stat{margin:4px 0 0}#stat b{font-size:24px}
+.lgd{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;font-size:10.5px;gap:10px;padding:0 2px}
+#sld .lbl{font-size:11.5px}#sld .lbn{font-size:13px}#sld .lbv{font-size:15px}#sld .moon path{fill:#90a4ae}html.dark #sld .moon path{fill:#cfd8dc}
 </style>
 <script>
 // Tłumaczenie PL -> EN (przełącznik PL / EN / PL+EN w nagłówku). Działa na tekstach strony, także dynamicznych.
@@ -202,7 +237,23 @@ html.dark #estop:not(.sel){background:#1e252b!important;color:#ff5252!important;
   ["odczyt sprzed", "reading from"],
   ["rozładowanie", "discharging"], ["czuwanie", "standby"], ["postój", "idle"], ["brak", "none"],
   [" z ~", " of ~"], ["(ładuje)", "(charging)"], ["(oddaje)", "(discharging)"], ["offline", "offline"],
-    // --- zdania (najdłuższe najpierw) ---
+  ["Energia w magazynie", "Energy stored"], ["Rozładuje się za", "Empty in"], ["Pełny za", "Full in"], ["Magazyn czeka", "Storage idle"],
+  ["PV dziś", "PV today"], ["Dziś do sieci / z sieci", "Today export / import"], ["Kanał OSD / rynek: brak nowych komunikatów", "DSO / market feed: no new messages"],
+  ["noc", "night"], ["chmury", "clouds"], ["Potwierdzenie dla OSD: polecenie przyjęte i realizowane", "Confirmation to DSO: command accepted and executed"],
+  ["Zniesiono ograniczenie generacji", "Generation limit lifted"], ["(nadwyżka w sieci)", "(grid surplus)"],
+  ["Automatyczny restart PCS — komunikacja z BMS stabilna od 30 s", "Automatic PCS restart — BMS communication stable for 30 s"],
+  ["Pora roku", "Season"], ["wiosna", "spring"], ["jesień", "autumn"], ["jesien", "autumn"], ["zima", "winter"], ["lato", "summer"], ["styczeń", "January"], ["luty", "February"], ["marzec", "March"], ["kwiecień", "April"], ["czerwiec", "June"], ["lipiec", "July"], ["sierpień", "August"], ["wrzesień", "September"], ["październik", "October"], ["listopad", "November"], ["grudzień", "December"], ["(maj)", "(May)"],
+    ["UPS rozładowany — sterowanie i łączność wyłączone", "UPS depleted — control and communication off"], ["Zasilanie sterowania przywrócone", "Control power restored"], ["Chłodzenie ", "Cooling "], ["falowniki ", "inverters "], ["zewn. ", "outdoor "], ["UPS ok. ", "UPS approx. "], ["bateria 20 kWh", "battery 20 kWh"], ["sterowanie", "control"], ["transformatory", "transformers"], ["falowniki PV", "PV inverters"], ["Temperatura zewn.", "Outdoor temperature"], ["Rezerwa:", "Backup:"], ["PV rezerwowe", "backup PV"], ["bateria rezerwowa", "backup battery"], ["na samym UPS ok.", "on UPS alone approx."], [" · inne ", " · other "],
+    ["BMS (płytka ESP32)", "BMS (ESP32 board)"], ["płytka ESP32", "ESP32 board"], ["Komunikacja przywrócona", "Communication restored"], ["Brak odpowiedzi — zerwana komunikacja", "No response — communication lost"], ["BMS płytki: szafa odłączona", "Board BMS: rack disconnected"], ["BMS płytki wyłączył szafę", "Board BMS switched the rack off"], ["BMS płytki: awaria pompy chłodzenia", "Board BMS: cooling pump failure"], ["Błąd BMS — szafy odłączone", "BMS fault — racks disconnected"], ["Operator skasował awarię — reset BMS", "Operator cleared the fault — BMS reset"], ["BMS płytki: ", "Board BMS: "], ["Gorny limit", "Upper limit"], ["Dolny limit", "Lower limit"], ["Brak polecen z EMS - stop", "No EMS commands - stop"], ["Przegrzanie: szafa", "Overheating: rack"], ["Awaria pompy", "Pump failure"], ["Dodano usterke ogniwa", "Cell fault added"], ["SERWIS: znajdz usterke!", "SERVICE: find the fault!"], ["Zle, szukaj dalej", "Wrong, keep looking"],
+    ["Energia w magazynie", "Energy stored"], ["Rozładuje się za", "Empty in"], ["Pełny za", "Full in"], ["Magazyn czeka", "Storage idle"],
+  ["PV dziś", "PV today"], ["Dziś do sieci / z sieci", "Today export / import"], ["Kanał OSD / rynek: brak nowych komunikatów", "DSO / market feed: no new messages"],
+  ["noc", "night"], ["chmury", "clouds"], ["Potwierdzenie dla OSD: polecenie przyjęte i realizowane", "Confirmation to DSO: command accepted and executed"],
+  ["Zniesiono ograniczenie generacji", "Generation limit lifted"], ["(nadwyżka w sieci)", "(grid surplus)"],
+  ["Automatyczny restart PCS — komunikacja z BMS stabilna od 30 s", "Automatic PCS restart — BMS communication stable for 30 s"],
+  ["Pora roku", "Season"], ["wiosna", "spring"], ["jesień", "autumn"], ["jesien", "autumn"], ["zima", "winter"], ["lato", "summer"], ["styczeń", "January"], ["luty", "February"], ["marzec", "March"], ["kwiecień", "April"], ["czerwiec", "June"], ["lipiec", "July"], ["sierpień", "August"], ["wrzesień", "September"], ["październik", "October"], ["listopad", "November"], ["grudzień", "December"], ["(maj)", "(May)"],
+    ["UPS rozładowany — sterowanie i łączność wyłączone", "UPS depleted — control and communication off"], ["Zasilanie sterowania przywrócone", "Control power restored"], ["Chłodzenie ", "Cooling "], ["falowniki ", "inverters "], ["zewn. ", "outdoor "], ["UPS ok. ", "UPS approx. "], ["bateria 20 kWh", "battery 20 kWh"], ["sterowanie", "control"], ["transformatory", "transformers"], ["falowniki PV", "PV inverters"], ["Temperatura zewn.", "Outdoor temperature"], ["Rezerwa:", "Backup:"], ["PV rezerwowe", "backup PV"], ["bateria rezerwowa", "backup battery"], ["na samym UPS ok.", "on UPS alone approx."], [" · inne ", " · other "],
+    ["BMS (płytka ESP32)", "BMS (ESP32 board)"], ["płytka ESP32", "ESP32 board"], ["Komunikacja przywrócona", "Communication restored"], ["Brak odpowiedzi — zerwana komunikacja", "No response — communication lost"], ["BMS płytki: szafa odłączona", "Board BMS: rack disconnected"], ["BMS płytki wyłączył szafę", "Board BMS switched the rack off"], ["BMS płytki: awaria pompy chłodzenia", "Board BMS: cooling pump failure"], ["Błąd BMS — szafy odłączone", "BMS fault — racks disconnected"], ["Operator skasował awarię — reset BMS", "Operator cleared the fault — BMS reset"], ["BMS płytki: ", "Board BMS: "], ["Gorny limit", "Upper limit"], ["Dolny limit", "Lower limit"], ["Brak polecen z EMS - stop", "No EMS commands - stop"], ["Przegrzanie: szafa", "Overheating: rack"], ["Awaria pompy", "Pump failure"], ["Dodano usterke ogniwa", "Cell fault added"], ["SERWIS: znajdz usterke!", "SERVICE: find the fault!"], ["Zle, szukaj dalej", "Wrong, keep looking"],
+      // --- zdania (najdłuższe najpierw) ---
     ["Magazyn sam tworzy napięcie i zasila potrzeby własne", "The BESS forms the grid itself and supplies auxiliary load"],
     ["PRACA WYSPOWA (UPS) — sieć OSD niedostępna", "ISLAND MODE (UPS) — DSO grid unavailable"],
     ["Sieć wróciła: kliknij Q0, aby zsynchronizować.", "Grid is back: click Q0 to synchronise."],
@@ -423,7 +474,6 @@ html.dark #estop:not(.sel){background:#1e252b!important;color:#ff5252!important;
 </header>
 <div id="toast" style="display:none;position:fixed;left:50%;top:60px;transform:translateX(-50%);z-index:9;background:#1d2329;color:#fff;padding:10px 16px;border-radius:5px;font-size:14px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.5);max-width:700px"></div>
 <div class="wrap">
-
 <aside id="dom">
   <h2>Prawdziwy magazyn domowy — na żywo <span id="dTs">--</span></h2>
   <div class="c"><div class="r"><span>Akumulator 48 V (700 Ah)</span><span class="pill" id="dSt">--</span></div>
@@ -454,8 +504,8 @@ html.dark #estop:not(.sel){background:#1e252b!important;color:#ff5252!important;
     <div class="tabs">
       <button data-t="sld">Schemat elektryczny</button><button data-t="com">Sieć komunikacyjna</button><button data-t="rk">Magazyn — racki</button><button data-t="tr">Trend</button>
     </div>
-    <div id="now">--</div>
-    <div class="vw" id="v_sld"><svg id="sld" viewBox="0 0 900 470"></svg>
+    <div id="nowRow"><div id="now">--</div><div id="feed"></div></div>
+    <div class="vw" id="v_sld"><svg id="sld" viewBox="0 0 900 470" preserveAspectRatio="none"></svg>
       <div class="lgd"><span><i style="background:#2e7d4f"></i>pod napięciem z sieci</span><span><i style="background:#e65100"></i>wyspa — zasila magazyn (UPS)</span><span><i style="background:repeating-linear-gradient(90deg,#a9aeb3 0 4px,transparent 4px 8px)"></i>bez napięcia</span><span><i style="background:#e53935"></i>awaria / ścieżka błędu</span><span><i style="background:#7b1fa2"></i>brak komunikacji</span><span>• • • płynąca moc (szybciej = więcej)</span><span>■ zielony = wyłącznik ZAŁ, □ biały = WYŁ — kliknij, aby przełączyć</span></div></div>
     <div class="vw" id="v_com"><svg id="com" viewBox="0 0 900 470"></svg>
       <div class="lgd"><span><i style="background:#7b1fa2"></i>IEC 60870-5-104 (do OSD)</span><span><i style="background:#1565c0"></i>Modbus TCP (LAN)</span><span><i style="background:#00838f"></i>IEC 61850 (zabezpieczenia)</span><span><i style="background:#e65100"></i>RS-485 Modbus RTU</span><span><i style="background:#558b2f"></i>CAN (BMS)</span><span><i style="background:#546e7a"></i>OPC UA</span><span>Kliknij połączenie, aby zasymulować jego zerwanie. E-STOP to osobny obwód przewodowy 24 V.</span></div></div>
@@ -463,6 +513,7 @@ html.dark #estop:not(.sel){background:#1e252b!important;color:#ff5252!important;
     <div class="vw" id="v_tr"><canvas id="trc"></canvas>
       <div class="lgd"><span><i style="background:#1d2329"></i>do sieci kW</span><span><i style="background:#e0a100"></i>PV kW</span><span><i style="background:#2b6cb0"></i>magazyn kW (+ oddaje)</span><span><i style="background:#2e7d4f"></i>SOC % (prawa oś)</span><span><i style="background:#c62828"></i>limit oddawania</span></div></div>
     <div class="fpath" id="fpath"></div>
+    <div id="stat"></div>
   </section>
   <section class="panel" id="ctl">
     <div class="sec"><h2>Przekształtnik PCS <span class="pill" id="pcsSt">--</span></h2>
@@ -475,7 +526,7 @@ html.dark #estop:not(.sel){background:#1e252b!important;color:#ff5252!important;
     <div class="sec"><h2>Warunki (symulacja)</h2>
       <div class="kv"><span>Nasłonecznienie</span><b id="sunV">100 %</b></div>
       <input type="range" id="sun" min="0" max="120" step="5" value="100">
-      <div class="row"><button id="bCloud">Chmury przelotne</button></div>
+      <div class="row"><button id="bCloud">Chmury przelotne</button><button id="bSeason">Pora roku</button></div>
       <div class="kv" style="margin-top:4px"><span>Cena energii</span></div>
       <div class="row" id="prices"><button data-p="RDN">Wg RDN (godzinowa)</button><button data-p="NEG">Ujemna −250</button><button data-p="PEAK">Szczyt 1500</button></div></div>
     <div class="sec"><h2>Polecenia OSD (dyspozycja)</h2>
@@ -490,6 +541,7 @@ html.dark #estop:not(.sel){background:#1e252b!important;color:#ff5252!important;
       <div class="row" id="comms"><button class="cmf" data-c="osd">Łącze OSD</button><button class="cmf" data-c="pcs">LAN PCS</button><button class="cmf" data-c="bau">LAN BMS</button><button class="cmf" data-c="pv2">LAN PV-2</button><button class="cmf" data-c="zab">IEC 61850</button><button class="cmf" data-c="rs">RS-485</button><button class="cmf" data-c="m1">Licznik M1</button><button class="cmf" data-c="can2">CAN Rack 3</button></div></div>
     <div class="sec"><h2>Szybkość symulacji</h2>
       <div class="row" id="speeds"><button data-s="0">Pauza</button><button data-s="1">x1</button><button data-s="10">x10</button><button data-s="60">x60</button><button data-s="300">x300</button></div></div>
+      <div class="sec"><h2>Potrzeby własne</h2><div id="pwRows" style="font-size:11.5px;line-height:1.3"></div></div>
   </section>
   <section class="panel" id="alarms"><h2 style="display:flex;justify-content:space-between;align-items:center">Alarmy i zdarzenia <button id="ackAll">Potwierdź wszystkie</button></h2>
     <div class="tb"><table><thead><tr><th>Prio</th><th>Czas</th><th>Obiekt</th><th>Opis</th><th>Stan</th></tr></thead><tbody id="almT"></tbody></table></div></section>
@@ -520,8 +572,9 @@ const S = {
   osdLim: null, recall: null,
   pb: 0, pbT: 0, pv: [0, 0], pvAv: [0, 0], pvLim: [500, 500], pvHold: [0, 0], pvSrc: ["g", "g"], pg: 0, pw: 10, T: [0, 0], qs: 0, L: PEXP,
   racks: [0, 1, 2, 3].map(i => ({ soc: 0.62 + i * 0.004, t: 26 + i * 0.4, dv: 12 + i * 2, on: true, trip: "", soh: [98.6, 98.3, 98.0, 97.7][i], i: 0, v: 0 })),
-  szr: "", szrT: 0, ups: 120, rev: 0, day: new Date().getDate(), note: ["", "", ""], en: new Set(), g0: new Set(), island: false, trOver: false, price: 0, irr: 0,
+  szr: "", szrT: 0, ups: 120, rev: 0, eD: { pv: 0, dis: 0, chg: 0, exp: 0, imp: 0 }, feed: [], day: new Date().getDate(), note: ["", "", ""], en: new Set(), g0: new Set(), island: false, trOver: false, price: 0, irr: 0,
 };
+S.season = "auto";
 const cm = k => S.com[k] && (["m1", "mpw", "met", "hvac"].includes(k) ? S.com.rs : true) && S.com.ems;
 
 // ---------- sieć elektryczna (kto jest pod napięciem) ----------
@@ -543,7 +596,12 @@ function bfs(src) {
 function tripBrk(k) { if (S.brk[k]) { S.brk[k] = false; S.brkTrip[k] = true; ev(k, "Wyłącznik " + k + " otwarty przez zabezpieczenie"); } }
 
 // ---------- profile ----------
-function sunF(h) { return h < 5 || h > 20.5 ? 0 : Math.pow(Math.sin(Math.PI * (h - 5) / 15.5), 1.5); }
+// pory roku (Polska ~52°N): wschód, zachód słońca [h] i szczytowe nasłonecznienie wg miesiąca
+const SEZ = { zima: 0, wiosna: 3, lato: 6, jesien: 9 };
+const monthOf = () => S.season && S.season !== "auto" ? SEZ[S.season] : new Date(S.t).getMonth();
+const SUNR = [7.7, 7.1, 6.1, 6.0, 5.0, 4.5, 4.7, 5.4, 6.3, 7.1, 6.9, 7.6], SUNS = [15.8, 16.7, 17.6, 19.4, 20.2, 20.9, 20.8, 20.0, 18.9, 17.8, 15.9, 15.4];
+const SUNPK = [0.45, 0.6, 0.8, 0.9, 0.95, 1, 1, 0.95, 0.85, 0.7, 0.5, 0.4];
+function sunF(h) { const m = monthOf(), a = SUNR[m], b = SUNS[m]; return h < a || h > b ? 0 : SUNPK[m] * Math.pow(Math.sin(Math.PI * (h - a) / (b - a)), 1.5); }
 function cloudF(t) { if (!S.clouds) return 1; const x = t / 1000; return clamp(0.25 + 0.75 * (0.5 + 0.5 * Math.sin(x / 47) * Math.sin(x / 113 + 1)), 0.2, 1); }
 const RDN = [380, 370, 360, 360, 370, 420, 520, 640, 620, 480, 300, 200, 120, 90, 110, 240, 420, 640, 860, 900, 760, 560, 470, 420];
 function priceNow(h) {
@@ -562,7 +620,8 @@ function alarm(id, active, prio, obj, text) {
   if (!active && a.active) { a.active = false; a.tOff = S.t; }
   if (!a.active && a.ack) delete ALM[id];
 }
-function ev(obj, text) { EVENTS.unshift({ t: S.t, obj, text }); if (EVENTS.length > 30) EVENTS.pop(); }
+function ev(obj, text) { EVENTS.unshift({ t: S.t, obj, text }); if (EVENTS.length > 30) EVENTS.pop();
+  if (/^(OSD|Rynek)$/.test(obj) || /OSD/.test(text)) { S.feed = [{ t: S.t, obj, text }, ...(S.feed || [])].slice(0, 6); } }
 
 // ---------- krok symulacji ----------
 function trip(why) { if (S.pcs !== "AWARIA") { S.pcs = "AWARIA"; S.pcsCmd = false; S.tripWhy = why; ev("PCS", "Wyłączenie awaryjne: " + why); } }
@@ -572,7 +631,7 @@ function permissive() { return S.brk.Q1 && S.brk.Q2 && racksOn().length && cm("b
 function step(dt) {
   S.t += dt * 1000;
   const h = hourOf(S.t), d = new Date(S.t);
-  if (d.getDate() !== S.day) { S.day = d.getDate(); S.rev = 0; }
+  if (d.getDate() !== S.day) { S.day = d.getDate(); S.rev = 0; S.eD = { pv: 0, dis: 0, chg: 0, exp: 0, imp: 0 }; }
   // łączność - liczniki czasu utraty
   for (const k in S.com) { if (!cm(k)) { if (!S.comLostT[k]) S.comLostT[k] = S.t; } else S.comLostT[k] = 0; }
   const lostFor = k => S.comLostT[k] ? (S.t - S.comLostT[k]) / 1000 : 0;
@@ -622,9 +681,34 @@ function step(dt) {
     S.pvAv[i] = pvRun[i] ? 500 * irr * (i ? 0.97 : 1) : 0;
   }
   // potrzeby własne
-  const hvacP = S.flt.hvac ? 0.5 : 2 + 3 * Math.abs(S.pb) / 500 + Math.max(0, tmax - 24) * 0.3;
-  S.pw = en.has("PW") ? 7.5 + hvacP : 0;
-  if (!en.has("PW")) S.ups = Math.max(0, S.ups - dt / 60); else S.ups = Math.min(120, S.ups + dt / 120);
+  // ---- potrzeby własne rozbite na odbiory (orientacyjnie, farma 1 MWp + BESS 860 kWh) ----
+  const mon = monthOf(), hh = hourOf(S.t);
+  const tAmb = [-1, 0, 4, 9, 14, 17, 19, 19, 14, 9, 4, 0][mon] + 5 * Math.sin(Math.PI * (hh - 9) / 12);
+  const pcsRun = ["PRACA", "WYSPA", "ROZRUCH", "SYNCHRONIZACJA"].includes(S.pcs);
+  const pwP = {
+    hvac: S.flt.hvac ? 0.3 : clamp(1 + 4 * Math.abs(S.pb) / 500 + Math.max(0, tAmb - 18) * 0.25 + Math.max(0, tmax - 28) * 0.3, 0, 12) + (tAmb < 5 ? Math.min(3, (5 - tAmb) * 0.3) : 0),
+    pcs: pcsRun ? 0.6 + 2 * Math.abs(S.pb) / 500 : 0.15,          // wentylatory i elektronika PCS
+    ster: 1.5,                                                     // BMS, EMS, SCADA, łączność, CCTV, ppoż. (na UPS)
+    tr: ((en.has("T1") ? 1 : 0) + (en.has("T2") ? 1 : 0)) * 1.1,   // straty jałowe transformatorów 1250 kVA
+    pvInv: S.irr > 5 ? 0.3 : 0.15,                                 // falowniki PV (w nocy czuwanie)
+    inne: 0.4                                                      // oświetlenie, gniazda, grzałki szaf
+  };
+  // ---- rezerwa: PV 10 kWp + bateria 20 kWh z UPS dla sterowania i łączności ----
+  const R = S.res || (S.res = { pv: 0, soc: 0.9, cap: 20, dead: false, chg: 0 });
+  R.pv = 10 * S.irr / 1000 * 0.85;
+  const pwOn = en.has("PW");
+  let chg;
+  if (pwOn) {
+    const need = R.soc < 0.98, toBat = need ? Math.min(R.pv, 5) : 0, busChg = need && toBat < 2 ? 2 - toBat : 0;
+    chg = toBat + busChg;
+    S.pw = Math.max(0, pwP.hvac + pwP.pcs + pwP.ster + pwP.tr + pwP.pvInv + pwP.inne + busChg - (R.pv - toBat));
+  } else { chg = R.pv - pwP.ster; S.pw = 0; }
+  R.chg = chg;
+  R.soc = clamp(R.soc + chg * dt / 3600 / R.cap, 0, 1);
+  S.ups = R.soc * R.cap / pwP.ster * 60;
+  S.pwP = pwP; S.tAmb = tAmb;
+  if (!pwOn && R.soc <= 0 && !R.dead) { R.dead = true; S.com.ems = false; ev("UPS", "UPS rozładowany — sterowanie i łączność wyłączone"); }
+  if (R.dead && (pwOn || R.soc > 0.05)) { R.dead = false; S.com.ems = true; ev("UPS", "Zasilanie sterowania przywrócone"); }
   // EMS
   const price = priceNow(h); S.price = price;
   const ron = racksOn(), avgSoc = ron.length ? ron.reduce((a, r) => a + r.soc, 0) / ron.length : 0;
@@ -695,6 +779,9 @@ function step(dt) {
   S.T = [t1 && en.has("SN") ? loss(T1) : 0, t2 && en.has("SN") ? loss(T2) : 0]; S.qs = qs;
   S.pg = S.brk.Q0 && !S.flt.grid ? S.T[0] + S.T[1] : 0;
   S.rev += S.pg * price / 1000 * dt / 3600;
+  { const hD = dt / 3600, E = S.eD || (S.eD = { pv: 0, dis: 0, chg: 0, exp: 0, imp: 0 });
+    E.pv += (S.pv[0] + S.pv[1]) * hD; if (S.pb > 0) E.dis += S.pb * hD; else E.chg -= S.pb * hD;
+    if (S.pg > 0) E.exp += S.pg * hD; else E.imp -= S.pg * hD; }
   // racki
   const n = ron.length;
   for (let i = 0; i < 4; i++) {
@@ -779,7 +866,15 @@ function buildSld() {
   for (let i = 0; i < 4; i++) { const x = 705 + i * 45; s += `<rect id="rr${i}" x="${x - 13}" y="402" width="26" height="40" class="box"/><rect id="rf${i}" x="${x - 10}" y="405" width="20" height="34" style="fill:#5b8a6b"/><text x="${x}" y="456" text-anchor="middle" class="lbl">R${i + 1}</text>`; }
   for (const [k, x, y, tx, ty, an] of BRKS) s += `<g class="brk" id="b_${k}" data-b="${k}"><rect x="${x - 8}" y="${y - 8}" width="16" height="16"/><text x="${tx}" y="${ty}" text-anchor="${an}" id="bt_${k}">${k}</text></g>`;
   s += Object.keys(BDG).map(k => `<g class="bdg" id="bg_${k}"><rect height="16" rx="3"/><text></text></g>`).join("");
+  for (const [id] of WIRES) s += `<g id="a_${id}" class="arr idle"><g class="cs"><path d="M-9 -7 L7 0 L-9 7 L-5 0 Z"/></g></g>`;
+  s += `<g transform="translate(110,52)"><g class="cs" id="sky"></g></g><text x="110" y="104" text-anchor="middle" class="lbl" id="skyT"></text>`;
   $("sld").innerHTML = s;
+  // strzałki przepływu w połowie każdego przewodu
+  for (const [id] of WIRES) {
+    const p = $("f_" + id), L = p.getTotalLength(), m = p.getPointAtLength(L / 2), m2 = p.getPointAtLength(Math.min(L, L / 2 + 2));
+    const g = $("a_" + id); g.dataset.x = m.x; g.dataset.y = m.y; g.dataset.a = Math.atan2(m2.y - m.y, m2.x - m.x) * 180 / Math.PI;
+  }
+  sldFit(); addEventListener("resize", sldFit);
   for (const [k] of BRKS) $("b_" + k).onclick = () => clickBrk(k);
 }
 function badge(k, txt, cls) {
@@ -822,17 +917,63 @@ function nodeOn(n) {
   return S.en.has(n);
 }
 function nodeIsl(n) { return ["DC", "DCB"].includes(n) || /^R\d$/.test(n) ? false : S.en.has(n) && !S.g0.has(n); }
+// schemat rozciągnięty na całą wysokość panelu; napisy i koła bez zniekształceń
+function sldFit() {
+  const sv = $("sld"), W = sv.clientWidth, H = sv.clientHeight; if (!W || !H) return;
+  const k = (H / 470) / (W / 900); let kx = 1, ky = 1, vw = 900, vh = 470;
+  if (k >= 1) { ky = 1 / Math.min(k, 1.9); if (k > 1.9) vh = Math.round(470 * k / 1.9); }   // wysoki panel: rozciągnij w pionie
+  else { kx = Math.max(k, 1 / 1.5); if (k < 1 / 1.5) vw = Math.round(900 / (k * 1.5)); }   // szeroki panel: rozciągnij w poziomie
+  sv.setAttribute("viewBox", `${-(vw - 900) / 2} 0 ${vw} ${vh}`); sv.setAttribute("preserveAspectRatio", "none");
+  sv.style.setProperty("--kx", kx.toFixed(4)); sv.style.setProperty("--ky", ky.toFixed(4));
+}
+function fmtH(h) { if (!isFinite(h) || h > 99) return "—"; const m = Math.round(h * 60); return m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " min"; }
+const MWh = x => (x / 1000).toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+let feedTop = "", feedNew = 0;
+function renderExtra() {
+  const CAPK = 860, on = S.racks.filter(r => r.on && !r.trip), soc = S.racks.reduce((a, r) => a + r.soc, 0) / S.racks.length;
+  const E = soc * CAPK, pb = S.pb || 0, E0 = S.eD || { pv: 0, dis: 0, chg: 0, exp: 0, imp: 0 };
+  let lab = "Magazyn czeka", val = "—";
+  if (pb > 2) { const h = Math.max(0, E - 0.05 * CAPK) / pb; lab = "Rozładuje się za"; val = fmtH(h) + (h < 99 ? " <small>ok. " + new Date(S.t + h * 3.6e6).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }) + "</small>" : ""); }
+  else if (pb < -2) { const h = Math.max(0, 0.98 * CAPK - E) / -pb; lab = "Pełny za"; val = fmtH(h) + (h < 99 ? " <small>ok. " + new Date(S.t + h * 3.6e6).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" }) + "</small>" : ""); }
+  $("stat").innerHTML = `<div><span>Energia w magazynie</span><b>${f0(E)} <small>/ ${CAPK} kWh</small></b></div><div><span>${lab}</span><b>${val}</b></div>`
+    + `<div><span>PV dziś</span><b>${MWh(E0.pv)} <small>MWh</small></b></div><div><span>Dziś do sieci / z sieci</span><b>${MWh(E0.exp)} <small>/ ${MWh(E0.imp)} MWh</small></b></div>`;
+  const F = S.feed || [], tm = t => new Date(t).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+  const key = F[0] ? F[0].t + F[0].text : "";
+  if (key !== feedTop) { if (feedTop) feedNew = Date.now() + 30000; feedTop = key; }
+  $("feed").className = Date.now() < feedNew ? "new" : "";
+  $("feed").innerHTML = F.length ? `<div class="l1">📡 <b>${tm(F[0].t)} ${F[0].obj}:</b> ${F[0].text}</div>` + (F[1] ? `<div class="l2">${tm(F[1].t)} ${F[1].obj}: ${F[1].text}</div>` : "")
+    : `<div class="l1">📡 Kanał OSD / rynek: brak nowych komunikatów</div>`;
+  // niebo nad PV
+  const irr = S.irr || 0, sky = $("sky");
+  if (sky) {
+    let g = "";
+    if (irr < 5) g = `<g class="moon"><path d="M6 -16 A17 17 0 1 0 6 16 A13 13 0 1 1 6 -16 Z"/></g>`;
+    else { const R = 8 + 14 * Math.min(1, irr / 1000), L = R + 5 + 6 * Math.min(1, irr / 1000);
+      g = `<g class="sun">` + [...Array(8)].map((_, i) => { const a = i * Math.PI / 4; return `<line x1="${(Math.cos(a) * (R + 3)).toFixed(1)}" y1="${(Math.sin(a) * (R + 3)).toFixed(1)}" x2="${(Math.cos(a) * L).toFixed(1)}" y2="${(Math.sin(a) * L).toFixed(1)}"/>`; }).join("") + `<circle r="${R.toFixed(1)}"/></g>`; }
+    if (S.clouds) g += `<g class="cld" transform="translate(10,8)"><path d="M-22 10 A9 9 0 0 1 -14 -4 A12 12 0 0 1 8 -8 A10 10 0 0 1 22 10 Z"/></g>`;
+    if (sky.dataset.g !== g) { sky.innerHTML = g; sky.dataset.g = g; }
+    $("skyT").textContent = irr < 5 ? "noc" : f0(irr) + " W/m²" + (S.clouds ? " · chmury" : "");
+  }
+}
 function render() {
   const h = hourOf(S.t), d = new Date(S.t);
   $("clock").textContent = d.toLocaleDateString("pl-PL", { weekday: "short" }) + ", " + d.toLocaleTimeString("pl-PL");
   $("hMode").textContent = { ARB: "Arbitraż", PV: "Sprzedaż PV", MAN: "Ręczny" }[S.mode] + (S.recall ? " + OSD" : S.osdLim != null ? " + limit OSD" : "");
-  $("hPcs").textContent = S.pcs;
+  $("hPcs").textContent = S.pcs; renderExtra();
   // przewody
   for (const [id, , n, fn] of WIRES) {
     const on = nodeOn(n), p = on ? fn() : 0, w = $("w_" + id), f = $("f_" + id);
     setCls(w, "wire", on ? (nodeIsl(n) ? "isl" : "") : "dead");
     setCls(f, "flow", Math.abs(p) < 2 ? "idle" : "", p < 0 ? "rev" : "");
     f.style.animationDuration = Math.max(0.3, 2.4 - Math.abs(p) / 300).toFixed(2) + "s";
+    // kolor i grubość wg mocy: zielonkawy (mało) → żółty → pomarańczowy (blisko 1 MW)
+    const q = Math.min(1, Math.abs(p) / 1000), col = `hsl(${Math.round(150 - 115 * q)},95%,${Math.round(78 - 18 * q)}%)`;
+    f.style.stroke = col; f.style.strokeWidth = (3 + 5 * q).toFixed(1);
+    const a = $("a_" + id), sh = Math.abs(p) >= 2;
+    setCls(a, "arr", sh ? "" : "idle");
+    if (sh) { const ang = +a.dataset.a + (p < 0 ? 180 : 0), sc = (0.8 + 0.7 * q).toFixed(2);
+      a.setAttribute("transform", `translate(${a.dataset.x},${a.dataset.y})`); a.firstChild.firstChild.setAttribute("transform", `rotate(${ang}) scale(${sc})`);
+      a.style.fill = col; a.style.animationDuration = Math.max(0.35, 1.4 - q).toFixed(2) + "s"; }
   }
   for (const [id, , n] of BUSES) setCls($("u_" + id), "wire bus", nodeOn(n) ? (nodeIsl(n) ? "isl" : "") : "dead");
   const zabOk = cm("zab");
@@ -897,7 +1038,7 @@ function renderKpi(soc) {
 function renderCom() {
   for (const [id] of LINKS) { if (id === "canbus") continue; const ok = cm(id) || (["m1", "mpw", "met", "hvac"].includes(id) && S.com[id] && !S.com.rs); setCls($("l_" + id), "lk", S.com[id] ? "" : "bad"); }
   for (const [, , , k] of LTXT) if (k !== "canbus") { const t = $("lt_" + k); t.classList.toggle("bad", !S.com[k]); }
-  const sub = { pcs: () => cm("pcs") ? S.pcs + " · " + f0(S.pb) + " kW" : "BRAK KOMUNIKACJI", bau: () => cm("bau") ? "SOC " + f1(S.racks.reduce((a, r) => a + r.soc, 0) / 4 * 100) + " %" : "BRAK KOMUNIKACJI", pv1: () => cm("pv1") ? f0(S.pv[0]) + " kW" : "BRAK KOMUNIKACJI", pv2: () => cm("pv2") ? f0(S.pv[1]) + " kW" : "BRAK KOMUNIKACJI",
+  const sub = { pcs: () => cm("pcs") ? S.pcs + " · " + f0(S.pb) + " kW" : "BRAK KOMUNIKACJI", bau: () => cm("bau") ? (S.dev && S.dev.ok ? "płytka ESP32 · " : "") + "SOC " + f1(S.racks.reduce((a, r) => a + r.soc, 0) / 4 * 100) + " %" : "BRAK KOMUNIKACJI", pv1: () => cm("pv1") ? f0(S.pv[0]) + " kW" : "BRAK KOMUNIKACJI", pv2: () => cm("pv2") ? f0(S.pv[1]) + " kW" : "BRAK KOMUNIKACJI",
     zab: () => cm("zab") ? "Q0 " + (S.brk.Q0 ? "ZAŁ" : "WYŁ") + " · QT1 " + (S.brk.QT1 ? "ZAŁ" : "WYŁ") + " · QT2 " + (S.brk.QT2 ? "ZAŁ" : "WYŁ") : "BRAK KOMUNIKACJI", m1: () => cm("m1") ? f0(S.pg) + " kW" : "BRAK ODPOWIEDZI", mpw: () => cm("mpw") ? f1(S.pw) + " kW" : "BRAK ODPOWIEDZI", met: () => cm("met") ? f0(S.irr) + " W/m²" : "BRAK ODPOWIEDZI", hvac: () => cm("hvac") ? (S.flt.hvac ? "AWARIA" : "chłodzi") : "BRAK ODPOWIEDZI",
     osd: () => cm("osd") ? (S.recall ? "przywołanie " + S.recall.p + " kW" : S.osdLim != null ? "limit " + S.osdLim + " kW" : "łącze OK, brak poleceń") : "ŁĄCZE ZERWANE", ems: () => "tryb " + { ARB: "arbitraż", PV: "sprzedaż PV", MAN: "ręczny" }[S.mode], scada: () => "ten ekran", sw: () => "pierścień OK" };
   for (const k in NODES) {
@@ -924,6 +1065,8 @@ function renderRacks() {
   $("rkInfo").innerHTML = `<span>BAU (BMS główny): <b>${bOk ? "OK, Modbus TCP" : "BRAK KOMUNIKACJI"}</b></span><span>HVAC kontenera: <b>${!cm("hvac") ? "brak danych" : S.flt.hvac ? "AWARIA" : "chłodzi"}</b></span><span>Racki 240 ogniw LFP 280 Ah, po 215 kWh</span>`;
 }
 function renderCtl() {
+  if (S.pwP && S.res) { const P = S.pwP, R = S.res;
+    $("pwRows").innerHTML = `Chłodzenie ${f1(P.hvac)} · PCS ${f1(P.pcs)} · sterowanie ${f1(P.ster)} · TR ${f1(P.tr)} · falowniki ${f1(P.pvInv)} · inne ${f1(P.inne)} kW · zewn. ${f0(S.tAmb)} °C<br><b>Rezerwa:</b> PV 10 kWp ${f1(R.pv)} kW · bateria 20 kWh ${f0(R.soc * 100)} % · UPS ok. ${S.ups >= 120 ? f1(S.ups / 60) + " h" : f0(S.ups) + " min"}`; }
   const ps = $("pcsSt"); ps.textContent = S.pcs; ps.className = "pill " + (S.pcs === "PRACA" ? "run" : S.pcs === "WYSPA" ? "isl" : ["ROZRUCH", "SYNCHRONIZACJA"].includes(S.pcs) ? "pend" : S.pcs === "AWARIA" ? "trip" : "");
   $("bStart").className = ["PRACA", "WYSPA"].includes(S.pcs) ? "on" : ["ROZRUCH", "SYNCHRONIZACJA"].includes(S.pcs) ? "pend" : "";
   $("bStop").className = S.pcs === "POSTÓJ" ? "stopd" : "";
@@ -937,6 +1080,8 @@ function renderCtl() {
   for (const b of document.querySelectorAll("#comms button")) b.classList.toggle("sel", !S.com[b.dataset.c]);
   for (const b of document.querySelectorAll("#speeds button")) b.classList.toggle("sel", +b.dataset.s === S.speed);
   $("bCloud").classList.toggle("sel", S.clouds);
+  $("bSeason").textContent = "Pora roku: " + { auto: "auto", zima: "zima", wiosna: "wiosna", lato: "lato", jesien: "jesień" }[S.season || "auto"] + " (" + ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"][monthOf()] + ")";
+  $("bSeason").classList.toggle("sel", (S.season || "auto") !== "auto");
   $("man").disabled = S.mode !== "MAN"; $("manV").textContent = f0(S.man) + " kW";
   $("sunV").textContent = S.sun + " %" + (cm("met") ? " · " + f0(S.irr) + " W/m²" : "");
   $("osdHint").textContent = cm("osd") ? "Polecenia przychodzą z OSD łączem IEC 60870-5-104." : "ŁĄCZE OSD ZERWANE — nowe polecenia nie dotrą.";
@@ -948,6 +1093,7 @@ function renderTabs() {
     const t = b.dataset.t; b.className = (t === S.tab ? "cur " : "") + (t === "sld" && el ? "ta" : t === "com" && cmf ? "tc" : t === "rk" && rk ? "ta" : "");
   }
   for (const v of document.querySelectorAll(".vw")) v.classList.toggle("cur", v.id === "v_" + S.tab);
+  if (S.tab === "sld" && !sldFit.ok) { sldFit(); sldFit.ok = $("sld").clientWidth > 0; } if (S.tab !== "sld") sldFit.ok = false;
 }
 
 // ---------- ścieżki błędów ----------
@@ -1050,13 +1196,13 @@ for (const b of document.querySelectorAll("#modes button")) b.onclick = () => { 
 $("man").oninput = e => { S.man = +e.target.value; };
 $("sun").oninput = e => { S.sun = +e.target.value; };
 $("bCloud").onclick = () => { S.clouds = !S.clouds; render(); };
+$("bSeason").onclick = () => { const L = ["auto", "zima", "wiosna", "lato", "jesien"]; S.season = L[(L.indexOf(S.season || "auto") + 1) % L.length]; ev("Szkolenie", "Pora roku: " + S.season); render(); };
 for (const b of document.querySelectorAll("#prices button")) b.onclick = () => { S.priceMode = b.dataset.p; render(); };
 for (const b of document.querySelectorAll("#lims button")) b.onclick = () => { if (!cm("osd")) return toast("Brak łącza z OSD — polecenie nie dotarło do EMS."); S.osdLim = b.dataset.l === "" ? null : +b.dataset.l; ev("OSD", S.osdLim == null ? "Zniesiono ograniczenie" : "Polecenie: ograniczenie do " + S.osdLim + " kW"); render(); };
 for (const b of document.querySelectorAll("#recalls button")) b.onclick = () => { if (!cm("osd")) return toast("Brak łącza z OSD — polecenie nie dotarło do EMS."); const d = +b.dataset.r; S.recall = d ? { dir: d, p: d > 0 ? 400 : 300, until: S.t + 30 * 60000 } : null; ev("OSD", d ? "Przywołanie " + (d > 0 ? "oddania 400 kW" : "poboru 300 kW") + " na 30 min" : "Koniec przywołania"); render(); };
 for (const b of document.querySelectorAll("#faults button")) b.onclick = () => { const f = b.dataset.f; S.flt[f] = !S.flt[f]; ev("Szkolenie", (S.flt[f] ? "Wywołano: " : "Usunięto: ") + b.textContent); render(); };
 for (const b of document.querySelectorAll("#comms button")) b.onclick = () => { const c = b.dataset.c; S.com[c] = !S.com[c]; ev("Szkolenie", (S.com[c] ? "Przywrócono łącze: " : "Zerwano łącze: ") + b.textContent); render(); };
 for (const b of document.querySelectorAll("#speeds button")) b.onclick = () => { S.speed = +b.dataset.s; render(); };
-
 
 // ---------- prawdziwy magazyn domowy (publiczny odczyt) ----------
 {
@@ -1079,7 +1225,31 @@ for (const b of document.querySelectorAll("#speeds button")) b.onclick = () => {
   }).catch(() => { $("dTs").textContent = "offline"; });
   live(); setInterval(live, 10000);
 }
-// ---------- pętla ----------
+// ---------- automat OSD: co 1,5–4 h czasu symulacji przychodzi polecenie dyspozytora ----------
+const OA = { next: 0, end: 0, kind: "" };
+const hm = t => new Date(t).toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit", });
+function osdAuto() {
+  if (!S.speed) return;
+  if (!OA.next) OA.next = S.t + (20 + Math.random() * 40) * 60000;
+  if (OA.kind && S.t > OA.end) {
+    if (OA.kind === "lim" && S.osdLim != null) { S.osdLim = null; ev("OSD", "Zniesiono ograniczenie generacji"); }
+    OA.kind = ""; OA.next = S.t + (90 + Math.random() * 150) * 60000;
+  }
+  if (OA.kind || S.t < OA.next) return;
+  if (S.recall || S.osdLim != null || !cm("osd")) { OA.next = S.t + 30 * 60000; return; }
+  const dur = (20 + Math.random() * 40) * 60000, sun = S.irr > 300, r = Math.random();
+  OA.end = S.t + dur;
+  if (sun && r < 0.55) {
+    OA.kind = "lim"; S.osdLim = [600, 300, 0][Math.floor(Math.random() * 3)];
+    ev("OSD", "Polecenie: ograniczenie do " + S.osdLim + " kW do " + hm(OA.end) + " (nadwyżka w sieci)");
+  } else {
+    OA.kind = "rec"; const d = sun ? -1 : 1;
+    S.recall = { dir: d, p: d > 0 ? 400 : 300, until: OA.end };
+    ev("OSD", "Przywołanie " + (d > 0 ? "oddania 400 kW" : "poboru 300 kW") + " do " + hm(OA.end));
+  }
+  setTimeout(() => ev("EMS", "Potwierdzenie dla OSD: polecenie przyjęte i realizowane"), 1500);
+}
+// ---------- pętla (symulacja w przeglądarce) ----------
 buildSld(); buildCom();
 S.pvHold = [0, 0];
 step(0.1);
@@ -1087,6 +1257,7 @@ let last = performance.now(), acc = 0;
 setInterval(() => {
   const now = performance.now(); let dt = (now - last) / 1000 * S.speed; last = now;
   while (dt > 0) { const d = Math.min(dt, 2); step(d); dt -= d; }
+  osdAuto();
   if (++acc % 2 === 0 && S.speed) { TR.push({ t: S.t, pg: S.pg, pv: S.pv[0] + S.pv[1], pb: S.pb, soc: S.racks.reduce((a, r) => a + r.soc, 0) / 4 * 100, L: S.L }); if (TR.length > 600) TR.shift(); }
   render(); drawTrend();
 }, 500);
@@ -1123,8 +1294,8 @@ setInterval(() => {
    <h4>Jak to jest zbudowane w laboratorium</h4>
    <p>Poszczególne części systemu symulują osobne urządzenia, które fizycznie komunikują się ze sobą przez sieć:</p>
    <div class="dev">
-    <div><b>Płytka ESP32: magazyn</b>Symuluje baterię: 10 szaf × 416 ogniw LFP 280 Ah, logikę BMS, chłodzenie, limity napięć i temperatur oraz ukryte usterki do odnalezienia. Udostępnia dane przez Wi-Fi.</div>
-    <div><b>Serwer: reszta systemu</b>Symuluje sieć, transformatory, farmę PV, EMS i PCS oraz serwuje ekrany SCADA. Integracja z danymi z płytki ESP32 jest w toku.</div>
+    <div><b>Płytka ESP32: magazyn</b>Pełni rolę magazynu: 4 szafy × 240 ogniw LFP 280 Ah (860 kWh), logika BMS, chłodzenie, limity napięć i temperatur, ukryte usterki do odnalezienia. Dioda pokazuje stan pracy. Co sekundę wymienia dane z serwerem przez Wi-Fi: wysyła odczyty BMS, odbiera zadany prąd PCS.</div>
+    <div><b>Serwer: reszta systemu</b>Symuluje sieć, transformatory, farmę PV, EMS i PCS oraz serwuje ekrany SCADA. Zerwanie łącza z płytką wyłącza PCS (jak w prawdziwej instalacji), a EMS sam go uruchamia, gdy łącze jest znów stabilne.</div>
     <div><b>Prawdziwy magazyn domowy</b>Pasek po lewej pokazuje na żywo prawdziwe pomiary domowego magazynu energii (bateria LFP 48 V z BMS): napięcia, prąd, napięcia ogniw, temperatury.</div>
    </div>
    <p style="margin-top:12px">Ta wersja online: symulacja działa w całości w przeglądarce, a pasek po lewej pokazuje na żywo prawdziwe odczyty domowego magazynu (tylko bateria i PV, tylko odczyt).</p>
@@ -1139,8 +1310,8 @@ setInterval(() => {
    <h4>How the lab is built</h4>
    <p>Separate devices simulate the parts of the system and physically talk to each other over the network:</p>
    <div class="dev">
-    <div><b>ESP32 board: the battery</b>Simulates the storage: 10 racks × 416 LFP cells 280 Ah, BMS logic, cooling, voltage and temperature limits, and hidden faults to find. Serves its data over Wi-Fi.</div>
-    <div><b>Server: the rest</b>Simulates the grid, transformers, PV farm, EMS and PCS, and serves the SCADA screens. Integration with the ESP32 board's data is in progress.</div>
+    <div><b>ESP32 board: the battery</b>Acts as the storage: 4 racks × 240 LFP cells 280 Ah (860 kWh), BMS logic, cooling, voltage and temperature limits, hidden faults to find. An LED shows the operating state. Every second it exchanges data with the server over Wi-Fi: sends BMS readings, receives the PCS current setpoint.</div>
+    <div><b>Server: the rest</b>Simulates the grid, transformers, PV farm, EMS and PCS, and serves the SCADA screens. Losing the link to the board trips the PCS (as in a real plant), and the EMS restarts it once the link is stable again.</div>
     <div><b>Real home battery</b>The strip on the left shows live measurements from a real home energy storage (48 V LFP battery with BMS): voltages, current, cell voltages, temperatures.</div>
    </div>
    <p style="margin-top:12px">This online version: the simulation runs entirely in the browser, and the strip on the left shows live real readings from the home battery (battery and PV only, read-only).</p>
